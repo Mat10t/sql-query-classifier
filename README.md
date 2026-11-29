@@ -29,7 +29,7 @@
 - CLI-предсказание для одного SQL-запроса;
 - FastAPI endpoint `/predict-complexity`.
 
-## НИР, 7 семестр: этапы 1-5
+## НИР, 7 семестр: этапы 1-6
 
 Документы по этапам:
 
@@ -38,6 +38,7 @@
 - [docs/stage3.md](docs/stage3.md) - стенд, корпус запросов, исключение фактических метрик;
 - [docs/stage4.md](docs/stage4.md) - группы признаков, расширение корпуса и разбиение по шаблонам.
 - [docs/stage5.md](docs/stage5.md) - сравнение Total Cost, регрессии по Total Cost и бинарного классификатора на фиксированных выборках.
+- [docs/stage6.md](docs/stage6.md) - регрессия и сравнение признаков плана и SQL.
 
 ### Быстрая проверка (без стенда, по опубликованным данным)
 
@@ -49,6 +50,7 @@ python -m src.analysis.repeatability
 python -m src.analysis.total_cost_baseline
 python -m src.db.build_extended_workload --check
 python -m src.evaluation.baselines --dataset data/processed/v2/query_dataset.csv --splits reports/stage5/v2/splits.csv --output-dir reports/stage5/v2
+python -m src.evaluation.regression
 ```
 
 - `check_collection` сверяет идентификаторы исходных запросов, результатов и планов, число повторов и медианы. На опубликованной серии ожидаются 274 запроса и 1644 завершённых запуска.
