@@ -1,0 +1,1796 @@
+{
+  "template": {
+    "train": {
+      "queries": 308,
+      "templates": 29,
+      "min_ms": 0.008,
+      "max_ms": 2333.074,
+      "under_1_ms": 117,
+      "1_to_10_ms": 39,
+      "10_to_100_ms": 31,
+      "at_least_100_ms": 121,
+      "1_to_100_ms": 70,
+      "templates_in_1_to_100_ms": 9
+    },
+    "test": {
+      "queries": 62,
+      "templates": 10,
+      "min_ms": 0.452,
+      "max_ms": 4444.941,
+      "under_1_ms": 6,
+      "1_to_10_ms": 12,
+      "10_to_100_ms": 11,
+      "at_least_100_ms": 33,
+      "1_to_100_ms": 23,
+      "templates_in_1_to_100_ms": 3
+    },
+    "shared_templates": 0,
+    "baseline_stage5": {
+      "overall": {
+        "queries": 62,
+        "templates": 10,
+        "mae": 766.1806209605357,
+        "rmse": 1421.4410041201004
+      },
+      "ranking": {
+        "n": 62,
+        "spearman": 0.8951261571125829,
+        "kendall_tau": 0.7264138762410136,
+        "pairwise_accuracy": 0.8611845584346907,
+        "distinct_time_pairs": 1891,
+        "separated_runs": {
+          "pairs": 1816,
+          "correct": 1584,
+          "tied_prediction": 5,
+          "accuracy": 0.8736233480176211
+        }
+      },
+      "macro_mae_ms": 947.380222537375,
+      "by_template": {
+        "gen_window_function": {
+          "queries": 6,
+          "templates": 1,
+          "mae": 1039.7695433876686,
+          "rmse": 1219.5074522865477
+        },
+        "tpch_q01": {
+          "queries": 5,
+          "templates": 1,
+          "mae": 4090.6212067590823,
+          "rmse": 4097.765088487312
+        },
+        "tpch_q07": {
+          "queries": 5,
+          "templates": 1,
+          "mae": 516.031369711717,
+          "rmse": 517.3835579648727
+        },
+        "tpch_q09": {
+          "queries": 5,
+          "templates": 1,
+          "mae": 2354.249699264704,
+          "rmse": 2354.916587916482
+        },
+        "tpch_q15": {
+          "queries": 2,
+          "templates": 1,
+          "mae": 350.0633020832664,
+          "rmse": 350.5043903452181
+        },
+        "tpch_q16": {
+          "queries": 5,
+          "templates": 1,
+          "mae": 404.65068247377485,
+          "rmse": 404.7521205462683
+        },
+        "tpch_q19": {
+          "queries": 5,
+          "templates": 1,
+          "mae": 28.919707198166087,
+          "rmse": 28.969621414479615
+        },
+        "tpch_q21": {
+          "queries": 5,
+          "templates": 1,
+          "mae": 668.8384665601403,
+          "rmse": 668.9744843286326
+        },
+        "v2_inventory_by_brand": {
+          "queries": 12,
+          "templates": 1,
+          "mae": 16.667696691483034,
+          "rmse": 35.856013378331994
+        },
+        "v2_part_stock_extremes": {
+          "queries": 12,
+          "templates": 1,
+          "mae": 3.990551243745594,
+          "rmse": 5.779165177724549
+        }
+      },
+      "by_time": {
+        "under_1_ms": {
+          "queries": 6,
+          "templates": 2,
+          "mae": 2.2562771016793692,
+          "rmse": 2.266514752536927
+        },
+        "1_to_10_ms": {
+          "queries": 12,
+          "templates": 2,
+          "mae": 1.8150550004315351,
+          "rmse": 2.274705269022052
+        },
+        "10_to_100_ms": {
+          "queries": 11,
+          "templates": 3,
+          "mae": 32.470835327119936,
+          "rmse": 42.56749744654967
+        },
+        "at_least_100_ms": {
+          "queries": 33,
+          "templates": 7,
+          "mae": 1427.5969996466556,
+          "rmse": 1948.1975813234087
+        }
+      },
+      "at_least_1_ms": {
+        "queries": 56,
+        "templates": 10,
+        "mae": 848.029657802556,
+        "rmse": 1495.652210369698,
+        "ranking": {
+          "n": 56,
+          "spearman": 0.8626346619876222,
+          "kendall_tau": 0.6806306185200547,
+          "pairwise_accuracy": 0.837987012987013,
+          "distinct_time_pairs": 1540,
+          "separated_runs": {
+            "pairs": 1471,
+            "correct": 1251,
+            "tied_prediction": 5,
+            "accuracy": 0.8521414004078858
+          }
+        }
+      }
+    },
+    "variants": {
+      "total_cost": {
+        "features": [
+          "total_cost"
+        ],
+        "alpha": 0.1,
+        "cv_folds": 5,
+        "cv_mae_ms": 206.6265321231362,
+        "overall": {
+          "queries": 62,
+          "templates": 10,
+          "mae": 667.1082236092959,
+          "rmse": 1270.6684434955507
+        },
+        "ranking": {
+          "n": 62,
+          "spearman": 0.8951261571125829,
+          "kendall_tau": 0.7264138762410136,
+          "pairwise_accuracy": 0.8611845584346907,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1816,
+            "correct": 1584,
+            "tied_prediction": 5,
+            "accuracy": 0.8736233480176211
+          }
+        },
+        "macro_mae_ms": 812.3023996051379,
+        "by_template": {
+          "gen_window_function": {
+            "queries": 6,
+            "templates": 1,
+            "mae": 841.7204553915976,
+            "rmse": 1076.7943242457554
+          },
+          "tpch_q01": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 3668.058663063629,
+            "rmse": 3669.534627354769
+          },
+          "tpch_q07": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 325.9172205307635,
+            "rmse": 328.05396837157497
+          },
+          "tpch_q09": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 2168.5750702024307,
+            "rmse": 2170.224724261244
+          },
+          "tpch_q15": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 154.63569297601836,
+            "rmse": 155.63162957248542
+          },
+          "tpch_q16": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 274.09279671833593,
+            "rmse": 274.2381459827503
+          },
+          "tpch_q19": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 157.23693752105956,
+            "rmse": 157.24608408335789
+          },
+          "tpch_q21": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 480.247658639556,
+            "rmse": 480.4370718013083
+          },
+          "v2_inventory_by_brand": {
+            "queries": 12,
+            "templates": 1,
+            "mae": 43.56362944917583,
+            "rmse": 49.82515003562288
+          },
+          "v2_part_stock_extremes": {
+            "queries": 12,
+            "templates": 1,
+            "mae": 8.975871558812047,
+            "rmse": 10.35239123354221
+          }
+        },
+        "by_time": {
+          "under_1_ms": {
+            "queries": 6,
+            "templates": 2,
+            "mae": 8.940351484804411,
+            "rmse": 11.896759612360825
+          },
+          "1_to_10_ms": {
+            "queries": 12,
+            "templates": 2,
+            "mae": 28.31678869617866,
+            "rmse": 35.23018044933808
+          },
+          "10_to_100_ms": {
+            "queries": 11,
+            "templates": 3,
+            "mae": 93.01955694892561,
+            "rmse": 112.39746076559463
+          },
+          "at_least_100_ms": {
+            "queries": 33,
+            "templates": 7,
+            "mae": 1210.4257928507634,
+            "rmse": 1740.3446708308963
+          }
+        },
+        "at_least_1_ms": {
+          "queries": 56,
+          "templates": 10,
+          "mae": 737.6262099083486,
+          "rmse": 1337.002544252972,
+          "ranking": {
+            "n": 56,
+            "spearman": 0.8626346619876222,
+            "kendall_tau": 0.6806306185200547,
+            "pairwise_accuracy": 0.837987012987013,
+            "distinct_time_pairs": 1540,
+            "separated_runs": {
+              "pairs": 1471,
+              "correct": 1251,
+              "tied_prediction": 5,
+              "accuracy": 0.8521414004078858
+            }
+          }
+        }
+      },
+      "plan": {
+        "features": [
+          "total_cost",
+          "startup_cost",
+          "plan_rows",
+          "plan_width",
+          "node_count",
+          "seq_scan_count",
+          "index_scan_count",
+          "sort_node_count",
+          "aggregate_node_count",
+          "hash_join_count",
+          "merge_join_count",
+          "nested_loop_count",
+          "window_agg_count"
+        ],
+        "alpha": 10.0,
+        "cv_folds": 5,
+        "cv_mae_ms": 226.4192187242987,
+        "overall": {
+          "queries": 62,
+          "templates": 10,
+          "mae": 646.1368577538939,
+          "rmse": 1245.1885035022624
+        },
+        "ranking": {
+          "n": 62,
+          "spearman": 0.714276811364043,
+          "kendall_tau": 0.5456080798120644,
+          "pairwise_accuracy": 0.7712850343733474,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1816,
+            "correct": 1419,
+            "tied_prediction": 5,
+            "accuracy": 0.7827643171806168
+          }
+        },
+        "macro_mae_ms": 801.448560066434,
+        "by_template": {
+          "gen_window_function": {
+            "queries": 6,
+            "templates": 1,
+            "mae": 1007.5846758585291,
+            "rmse": 1344.5345800473387
+          },
+          "tpch_q01": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 3461.6023774577093,
+            "rmse": 3463.168428203601
+          },
+          "tpch_q07": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 366.63404626007,
+            "rmse": 368.5347953760557
+          },
+          "tpch_q09": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 2120.298983337884,
+            "rmse": 2124.78415074833
+          },
+          "tpch_q15": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 369.4286847050252,
+            "rmse": 369.84666793760067
+          },
+          "tpch_q16": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 19.10151507469235,
+            "rmse": 20.98507655559533
+          },
+          "tpch_q19": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 62.963571918241925,
+            "rmse": 62.98540997632452
+          },
+          "tpch_q21": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 594.1919523841476,
+            "rmse": 594.34505349193
+          },
+          "v2_inventory_by_brand": {
+            "queries": 12,
+            "templates": 1,
+            "mae": 8.349714584458571,
+            "rmse": 10.634199488508921
+          },
+          "v2_part_stock_extremes": {
+            "queries": 12,
+            "templates": 1,
+            "mae": 4.330079083581193,
+            "rmse": 6.5204080574368195
+          }
+        },
+        "by_time": {
+          "under_1_ms": {
+            "queries": 6,
+            "templates": 2,
+            "mae": 1.5128669347255028,
+            "rmse": 2.0628362166298415
+          },
+          "1_to_10_ms": {
+            "queries": 12,
+            "templates": 2,
+            "mae": 4.8839656966654,
+            "rmse": 5.3221557880848485
+          },
+          "10_to_100_ms": {
+            "queries": 11,
+            "templates": 3,
+            "mae": 36.29914487630445,
+            "rmse": 44.042950651566464
+          },
+          "at_least_100_ms": {
+            "queries": 33,
+            "templates": 7,
+            "mae": 1199.803327185871,
+            "rmse": 1706.5733018499402
+          }
+        },
+        "at_least_1_ms": {
+          "queries": 56,
+          "templates": 10,
+          "mae": 715.2037139130906,
+          "rmse": 1310.1978302231491,
+          "ranking": {
+            "n": 56,
+            "spearman": 0.6259000495197033,
+            "kendall_tau": 0.4687916940238993,
+            "pairwise_accuracy": 0.7327922077922078,
+            "distinct_time_pairs": 1540,
+            "separated_runs": {
+              "pairs": 1471,
+              "correct": 1094,
+              "tied_prediction": 5,
+              "accuracy": 0.7454112848402448
+            }
+          }
+        }
+      },
+      "plan_sql": {
+        "features": [
+          "total_cost",
+          "startup_cost",
+          "plan_rows",
+          "plan_width",
+          "node_count",
+          "seq_scan_count",
+          "index_scan_count",
+          "sort_node_count",
+          "aggregate_node_count",
+          "hash_join_count",
+          "merge_join_count",
+          "nested_loop_count",
+          "window_agg_count",
+          "query_length",
+          "token_count",
+          "join_count",
+          "where_count",
+          "group_by_count",
+          "order_by_count",
+          "subquery_count",
+          "aggregate_func_count",
+          "window_func_count"
+        ],
+        "alpha": 100.0,
+        "cv_folds": 5,
+        "cv_mae_ms": 256.3195835687826,
+        "overall": {
+          "queries": 62,
+          "templates": 10,
+          "mae": 634.1216027316237,
+          "rmse": 1155.295489382164
+        },
+        "ranking": {
+          "n": 62,
+          "spearman": 0.6888015914985773,
+          "kendall_tau": 0.5843469063987309,
+          "pairwise_accuracy": 0.7921734531993654,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1816,
+            "correct": 1459,
+            "tied_prediction": 0,
+            "accuracy": 0.8034140969162996
+          }
+        },
+        "macro_mae_ms": 778.2679183626581,
+        "by_template": {
+          "gen_window_function": {
+            "queries": 6,
+            "templates": 1,
+            "mae": 1170.3796901808385,
+            "rmse": 1382.6714648645798
+          },
+          "tpch_q01": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 3057.80558382946,
+            "rmse": 3059.5677325140878
+          },
+          "tpch_q07": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 275.0054084015172,
+            "rmse": 277.5560923376103
+          },
+          "tpch_q09": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 2081.7565620071737,
+            "rmse": 2086.580101645427
+          },
+          "tpch_q15": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 288.52885429192975,
+            "rmse": 289.063841221596
+          },
+          "tpch_q16": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 205.13052631899933,
+            "rmse": 205.32790017336708
+          },
+          "tpch_q19": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 71.56082206474068,
+            "rmse": 71.58058278083955
+          },
+          "tpch_q21": {
+            "queries": 5,
+            "templates": 1,
+            "mae": 618.6045474001,
+            "rmse": 618.75142128423
+          },
+          "v2_inventory_by_brand": {
+            "queries": 12,
+            "templates": 1,
+            "mae": 10.488682811777606,
+            "rmse": 18.395311320078612
+          },
+          "v2_part_stock_extremes": {
+            "queries": 12,
+            "templates": 1,
+            "mae": 3.4185063200429973,
+            "rmse": 4.918951698714246
+          }
+        },
+        "by_time": {
+          "under_1_ms": {
+            "queries": 6,
+            "templates": 2,
+            "mae": 2.942714072360474,
+            "rmse": 3.110423996333387
+          },
+          "1_to_10_ms": {
+            "queries": 12,
+            "templates": 2,
+            "mae": 3.2248292763085686,
+            "rmse": 3.7133502761765373
+          },
+          "10_to_100_ms": {
+            "queries": 11,
+            "templates": 3,
+            "mae": 42.576013105062266,
+            "rmse": 52.00208550087296
+          },
+          "at_least_100_ms": {
+            "queries": 33,
+            "templates": 7,
+            "mae": 1175.4802724077315,
+            "rmse": 1583.2638469682506
+          }
+        },
+        "at_least_1_ms": {
+          "queries": 56,
+          "templates": 10,
+          "mae": 701.7479122308308,
+          "rmse": 1215.6113787658117,
+          "ranking": {
+            "n": 56,
+            "spearman": 0.6449077238550923,
+            "kendall_tau": 0.5350649350649351,
+            "pairwise_accuracy": 0.7675324675324675,
+            "distinct_time_pairs": 1540,
+            "separated_runs": {
+              "pairs": 1471,
+              "correct": 1148,
+              "tied_prediction": 0,
+              "accuracy": 0.7804214819850442
+            }
+          }
+        }
+      }
+    }
+  },
+  "random": {
+    "train": {
+      "queries": 277,
+      "templates": 39,
+      "min_ms": 0.008,
+      "max_ms": 4444.941,
+      "under_1_ms": 94,
+      "1_to_10_ms": 42,
+      "10_to_100_ms": 27,
+      "at_least_100_ms": 114,
+      "1_to_100_ms": 69,
+      "templates_in_1_to_100_ms": 12
+    },
+    "test": {
+      "queries": 93,
+      "templates": 34,
+      "min_ms": 0.009,
+      "max_ms": 2417.963,
+      "under_1_ms": 29,
+      "1_to_10_ms": 9,
+      "10_to_100_ms": 15,
+      "at_least_100_ms": 40,
+      "1_to_100_ms": 24,
+      "templates_in_1_to_100_ms": 10
+    },
+    "shared_templates": 34,
+    "baseline_stage5": {
+      "overall": {
+        "queries": 93,
+        "templates": 34,
+        "mae": 3640.0375102781063,
+        "rmse": 28935.890822693655
+      },
+      "ranking": {
+        "n": 93,
+        "spearman": 0.9507700043208384,
+        "kendall_tau": 0.8203520874531471,
+        "pairwise_accuracy": 0.9075958353052532,
+        "distinct_time_pairs": 4226,
+        "separated_runs": {
+          "pairs": 4025,
+          "correct": 3738,
+          "tied_prediction": 0,
+          "accuracy": 0.928695652173913
+        }
+      },
+      "macro_mae_ms": 8676.379990067764,
+      "by_template": {
+        "gen_filter_orders": {
+          "queries": 7,
+          "templates": 1,
+          "mae": 4.299608652316545,
+          "rmse": 4.300083048421141
+        },
+        "gen_join_customer_orders": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 4.052851875708289,
+          "rmse": 4.062026921808909
+        },
+        "gen_join_customer_orders_lineitem": {
+          "queries": 10,
+          "templates": 1,
+          "mae": 4248.532001807706,
+          "rmse": 7508.130270161468
+        },
+        "gen_join_supplier_partsupp_part": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 440.90777176392993,
+          "rmse": 465.8117804815378
+        },
+        "gen_lineitem_group_by": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 761.0867465481023,
+          "rmse": 766.5784764835662
+        },
+        "gen_simple_lookup": {
+          "queries": 15,
+          "templates": 1,
+          "mae": 4.348641814597504,
+          "rmse": 4.3486419137344585
+        },
+        "gen_subquery": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 885.350021626796,
+          "rmse": 885.350021626796
+        },
+        "gen_window_function": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 1615.290450357492,
+          "rmse": 1615.290450357492
+        },
+        "tpch_q02": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 160.4297478063185,
+          "rmse": 160.4297478063185
+        },
+        "tpch_q03": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 1239.176647339105,
+          "rmse": 1239.176647339105
+        },
+        "tpch_q05": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 344.70658632300825,
+          "rmse": 351.0696067391644
+        },
+        "tpch_q06": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 63.648477503792016,
+          "rmse": 64.27824329952477
+        },
+        "tpch_q07": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 512.8031394654478,
+          "rmse": 512.8031394654478
+        },
+        "tpch_q09": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 2389.4136277257903,
+          "rmse": 2389.4136277257903
+        },
+        "tpch_q10": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 157.07530010619053,
+          "rmse": 157.46593999552982
+        },
+        "tpch_q11": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 79.88870662239376,
+          "rmse": 79.88870662239376
+        },
+        "tpch_q12": {
+          "queries": 2,
+          "templates": 1,
+          "mae": 1546.5029175770867,
+          "rmse": 1546.6237695024622
+        },
+        "tpch_q14": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 226.46578837536583,
+          "rmse": 226.46578837536583
+        },
+        "tpch_q15": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 270.1297318161029,
+          "rmse": 270.1297318161029
+        },
+        "tpch_q16": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 390.4137548894182,
+          "rmse": 390.4137548894182
+        },
+        "tpch_q17": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 581.3473214557639,
+          "rmse": 581.3473214557639
+        },
+        "tpch_q18": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 278000.22749481647,
+          "rmse": 278000.22749481647
+        },
+        "tpch_q19": {
+          "queries": 2,
+          "templates": 1,
+          "mae": 23.756791258597836,
+          "rmse": 23.80296431269849
+        },
+        "tpch_q20": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 235.0790695434773,
+          "rmse": 235.0790695434773
+        },
+        "tpch_q21": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 680.9149794239739,
+          "rmse": 680.9149794239739
+        },
+        "tpch_q22": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 74.20355992834402,
+          "rmse": 74.20355992834402
+        },
+        "v2_customer_urgent_orders": {
+          "queries": 3,
+          "templates": 1,
+          "mae": 2.594652340084348,
+          "rmse": 2.7780842919024766
+        },
+        "v2_inventory_by_brand": {
+          "queries": 4,
+          "templates": 1,
+          "mae": 3.0491805567077144,
+          "rmse": 3.0709919077496375
+        },
+        "v2_nation_balance": {
+          "queries": 4,
+          "templates": 1,
+          "mae": 4.638605903870928,
+          "rmse": 5.189067160858132
+        },
+        "v2_order_price_changes": {
+          "queries": 2,
+          "templates": 1,
+          "mae": 11.050957965851785,
+          "rmse": 12.420280096931918
+        },
+        "v2_order_status_totals": {
+          "queries": 1,
+          "templates": 1,
+          "mae": 3.862302306223243,
+          "rmse": 3.862302306223243
+        },
+        "v2_part_stock_extremes": {
+          "queries": 4,
+          "templates": 1,
+          "mae": 4.704889281195802,
+          "rmse": 6.442646881665344
+        },
+        "v2_supplier_ship_modes": {
+          "queries": 4,
+          "templates": 1,
+          "mae": 4.750667748457626,
+          "rmse": 6.54987724510695
+        },
+        "v2_top_parts_by_quantity": {
+          "queries": 2,
+          "templates": 1,
+          "mae": 22.216669778322537,
+          "rmse": 29.25915482776779
+        }
+      },
+      "by_time": {
+        "under_1_ms": {
+          "queries": 29,
+          "templates": 6,
+          "mae": 4.226966392970405,
+          "rmse": 4.233303247321329
+        },
+        "1_to_10_ms": {
+          "queries": 9,
+          "templates": 6,
+          "mae": 2.3420695900580504,
+          "rmse": 2.589470475860585
+        },
+        "10_to_100_ms": {
+          "queries": 15,
+          "templates": 10,
+          "mae": 20.812368636621716,
+          "rmse": 32.089391850540224
+        },
+        "at_least_100_ms": {
+          "queries": 40,
+          "templates": 20,
+          "mae": 8451.691056865198,
+          "rmse": 44121.299080029276
+        }
+      },
+      "at_least_1_ms": {
+        "queries": 64,
+        "templates": 30,
+        "mae": 5287.514162976057,
+        "rmse": 34880.95307763338,
+        "ranking": {
+          "n": 64,
+          "spearman": 0.8739468864468863,
+          "kendall_tau": 0.6964285714285714,
+          "pairwise_accuracy": 0.8482142857142857,
+          "distinct_time_pairs": 2016,
+          "separated_runs": {
+            "pairs": 1920,
+            "correct": 1662,
+            "tied_prediction": 0,
+            "accuracy": 0.865625
+          }
+        }
+      }
+    },
+    "variants": {
+      "total_cost": {
+        "features": [
+          "total_cost"
+        ],
+        "alpha": 0.1,
+        "cv_folds": 5,
+        "cv_mae_ms": 262.13057917610524,
+        "overall": {
+          "queries": 93,
+          "templates": 34,
+          "mae": 232.39073549514725,
+          "rmse": 487.898402258989
+        },
+        "ranking": {
+          "n": 93,
+          "spearman": 0.9545891722275693,
+          "kendall_tau": 0.8326782140583175,
+          "pairwise_accuracy": 0.9104353999053478,
+          "distinct_time_pairs": 4226,
+          "separated_runs": {
+            "pairs": 4025,
+            "correct": 3733,
+            "tied_prediction": 25,
+            "accuracy": 0.9305590062111802
+          }
+        },
+        "macro_mae_ms": 293.08323853657316,
+        "by_template": {
+          "gen_filter_orders": {
+            "queries": 7,
+            "templates": 1,
+            "mae": 0.3286407712166402,
+            "rmse": 0.7147815394830308
+          },
+          "gen_join_customer_orders": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 3.2369777090777547,
+            "rmse": 4.069461409132806
+          },
+          "gen_join_customer_orders_lineitem": {
+            "queries": 10,
+            "templates": 1,
+            "mae": 814.5067353869405,
+            "rmse": 1029.128699477531
+          },
+          "gen_join_supplier_partsupp_part": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 220.06128003202073,
+            "rmse": 250.46881795945205
+          },
+          "gen_lineitem_group_by": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 749.8700429568786,
+            "rmse": 777.3433371581634
+          },
+          "gen_simple_lookup": {
+            "queries": 15,
+            "templates": 1,
+            "mae": 0.010066666666666666,
+            "rmse": 0.01010940156488009
+          },
+          "gen_subquery": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 630.4043649722431,
+            "rmse": 630.4043649722431
+          },
+          "gen_window_function": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 1542.0452141399544,
+            "rmse": 1542.0452141399544
+          },
+          "tpch_q02": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 11.56599053883241,
+            "rmse": 11.56599053883241
+          },
+          "tpch_q03": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 44.94289703593802,
+            "rmse": 44.94289703593802
+          },
+          "tpch_q05": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 124.55759372572726,
+            "rmse": 140.6032827060916
+          },
+          "tpch_q06": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 28.330486670048362,
+            "rmse": 29.6758481975346
+          },
+          "tpch_q07": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 310.0747064047084,
+            "rmse": 310.0747064047084
+          },
+          "tpch_q09": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 2171.321210308112,
+            "rmse": 2171.321210308112
+          },
+          "tpch_q10": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 385.3242914747563,
+            "rmse": 385.5680768189974
+          },
+          "tpch_q11": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 26.564728099488953,
+            "rmse": 26.564728099488953
+          },
+          "tpch_q12": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 341.8621810993646,
+            "rmse": 342.8458455554438
+          },
+          "tpch_q14": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 88.84638737128176,
+            "rmse": 88.84638737128176
+          },
+          "tpch_q15": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 92.28344603577204,
+            "rmse": 92.28344603577204
+          },
+          "tpch_q16": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 252.7975036490677,
+            "rmse": 252.7975036490677
+          },
+          "tpch_q17": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 375.25414260582073,
+            "rmse": 375.25414260582073
+          },
+          "tpch_q18": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 771.7957297645673,
+            "rmse": 771.7957297645673
+          },
+          "tpch_q19": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 174.26812374574376,
+            "rmse": 174.2687865057451
+          },
+          "tpch_q20": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 5.9107486326896606,
+            "rmse": 5.9107486326896606
+          },
+          "tpch_q21": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 479.8337304091501,
+            "rmse": 479.8337304091501
+          },
+          "tpch_q22": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 2.0083929919299948,
+            "rmse": 2.0083929919299948
+          },
+          "v2_customer_urgent_orders": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 123.64148505955313,
+            "rmse": 125.5808494139009
+          },
+          "v2_inventory_by_brand": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 53.4012764538099,
+            "rmse": 57.450681288633035
+          },
+          "v2_nation_balance": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 3.653807053320529,
+            "rmse": 4.458857826567697
+          },
+          "v2_order_price_changes": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 15.595425682073309,
+            "rmse": 15.758830470792025
+          },
+          "v2_order_status_totals": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 1.509205533388854,
+            "rmse": 1.509205533388854
+          },
+          "v2_part_stock_extremes": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 8.899988717299046,
+            "rmse": 10.522461740026989
+          },
+          "v2_supplier_ship_modes": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 102.53816167973757,
+            "rmse": 105.54605956471818
+          },
+          "v2_top_parts_by_quantity": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 7.585146866307406,
+            "rmse": 9.31176946726977
+          }
+        },
+        "by_time": {
+          "under_1_ms": {
+            "queries": 29,
+            "templates": 6,
+            "mae": 0.6351109348295212,
+            "rmse": 1.4901681342261404
+          },
+          "1_to_10_ms": {
+            "queries": 9,
+            "templates": 6,
+            "mae": 34.3743598675756,
+            "rmse": 45.70718051068189
+          },
+          "10_to_100_ms": {
+            "queries": 15,
+            "templates": 10,
+            "mae": 76.95013817439317,
+            "rmse": 99.63404038207398
+          },
+          "at_least_100_ms": {
+            "queries": 40,
+            "templates": 20,
+            "mae": 503.2574718128641,
+            "rmse": 741.1207778016575
+          }
+        },
+        "at_least_1_ms": {
+          "queries": 64,
+          "templates": 30,
+          "mae": 337.4050028740413,
+          "rmse": 588.1393693617654,
+          "ranking": {
+            "n": 64,
+            "spearman": 0.8739468864468863,
+            "kendall_tau": 0.6964285714285714,
+            "pairwise_accuracy": 0.8482142857142857,
+            "distinct_time_pairs": 2016,
+            "separated_runs": {
+              "pairs": 1920,
+              "correct": 1662,
+              "tied_prediction": 0,
+              "accuracy": 0.865625
+            }
+          }
+        }
+      },
+      "plan": {
+        "features": [
+          "total_cost",
+          "startup_cost",
+          "plan_rows",
+          "plan_width",
+          "node_count",
+          "seq_scan_count",
+          "index_scan_count",
+          "sort_node_count",
+          "aggregate_node_count",
+          "hash_join_count",
+          "merge_join_count",
+          "nested_loop_count",
+          "window_agg_count"
+        ],
+        "alpha": 10.0,
+        "cv_folds": 5,
+        "cv_mae_ms": 242.03173066896937,
+        "overall": {
+          "queries": 93,
+          "templates": 34,
+          "mae": 189.19223314881552,
+          "rmse": 401.1451340754433
+        },
+        "ranking": {
+          "n": 93,
+          "spearman": 0.9426238203892054,
+          "kendall_tau": 0.8168359649583322,
+          "pairwise_accuracy": 0.9026265972550875,
+          "distinct_time_pairs": 4226,
+          "separated_runs": {
+            "pairs": 4025,
+            "correct": 3701,
+            "tied_prediction": 25,
+            "accuracy": 0.922608695652174
+          }
+        },
+        "macro_mae_ms": 316.13844727573576,
+        "by_template": {
+          "gen_filter_orders": {
+            "queries": 7,
+            "templates": 1,
+            "mae": 0.7034049181493381,
+            "rmse": 1.1811926940918662
+          },
+          "gen_join_customer_orders": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 2.0237151039901775,
+            "rmse": 2.4276965576581517
+          },
+          "gen_join_customer_orders_lineitem": {
+            "queries": 10,
+            "templates": 1,
+            "mae": 214.7929652713048,
+            "rmse": 248.34831863520398
+          },
+          "gen_join_supplier_partsupp_part": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 383.5551503343799,
+            "rmse": 384.1325909026949
+          },
+          "gen_lineitem_group_by": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 631.3396972564126,
+            "rmse": 663.2949804754372
+          },
+          "gen_simple_lookup": {
+            "queries": 15,
+            "templates": 1,
+            "mae": 0.010066666666666666,
+            "rmse": 0.01010940156488009
+          },
+          "gen_subquery": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 656.152324745834,
+            "rmse": 656.152324745834
+          },
+          "gen_window_function": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 1936.9227738539028,
+            "rmse": 1936.9227738539028
+          },
+          "tpch_q02": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 315.7508231392309,
+            "rmse": 315.7508231392309
+          },
+          "tpch_q03": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 108.09380694587492,
+            "rmse": 108.09380694587492
+          },
+          "tpch_q05": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 251.48878466229505,
+            "rmse": 259.7121593980007
+          },
+          "tpch_q06": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 134.45920676739937,
+            "rmse": 134.7486749718331
+          },
+          "tpch_q07": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 254.50726174100294,
+            "rmse": 254.50726174100294
+          },
+          "tpch_q09": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 2015.2421498355825,
+            "rmse": 2015.2421498355825
+          },
+          "tpch_q10": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 910.5893738283156,
+            "rmse": 910.6816964513094
+          },
+          "tpch_q11": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 50.1295092918639,
+            "rmse": 50.1295092918639
+          },
+          "tpch_q12": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 81.87634622659755,
+            "rmse": 85.86766418873242
+          },
+          "tpch_q14": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 68.85645749791672,
+            "rmse": 68.85645749791672
+          },
+          "tpch_q15": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 253.05819515446558,
+            "rmse": 253.05819515446558
+          },
+          "tpch_q16": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 272.6268650662341,
+            "rmse": 272.6268650662341
+          },
+          "tpch_q17": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 536.5200647740027,
+            "rmse": 536.5200647740027
+          },
+          "tpch_q18": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 784.2485876556085,
+            "rmse": 784.2485876556085
+          },
+          "tpch_q19": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 57.93606345426289,
+            "rmse": 57.94943008168256
+          },
+          "tpch_q20": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 123.2043385229434,
+            "rmse": 123.2043385229434
+          },
+          "tpch_q21": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 573.4131311872662,
+            "rmse": 573.4131311872662
+          },
+          "tpch_q22": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 70.45327138906437,
+            "rmse": 70.45327138906437
+          },
+          "v2_customer_urgent_orders": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 16.040014998152696,
+            "rmse": 16.148403975433823
+          },
+          "v2_inventory_by_brand": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 7.574847490860579,
+            "rmse": 7.66117873433598
+          },
+          "v2_nation_balance": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 8.773080260598073,
+            "rmse": 10.225695252992876
+          },
+          "v2_order_price_changes": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 2.0835444367353144,
+            "rmse": 2.1781601337099645
+          },
+          "v2_order_status_totals": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 0.49998095455165137,
+            "rmse": 0.49998095455165137
+          },
+          "v2_part_stock_extremes": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 2.3928857790333398,
+            "rmse": 4.324848809429533
+          },
+          "v2_supplier_ship_modes": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 14.086813202686919,
+            "rmse": 14.162815387048841
+          },
+          "v2_top_parts_by_quantity": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 9.30170496182784,
+            "rmse": 12.477354711134216
+          }
+        },
+        "by_time": {
+          "under_1_ms": {
+            "queries": 29,
+            "templates": 6,
+            "mae": 0.6721142915507184,
+            "rmse": 1.3968298653363265
+          },
+          "1_to_10_ms": {
+            "queries": 9,
+            "templates": 6,
+            "mae": 7.014466757949353,
+            "rmse": 8.834921261163936
+          },
+          "10_to_100_ms": {
+            "queries": 15,
+            "templates": 10,
+            "mae": 24.512026915387114,
+            "rmse": 32.75655745131036
+          },
+          "at_least_100_ms": {
+            "queries": 40,
+            "templates": 20,
+            "mae": 428.6143940958129,
+            "rmse": 611.3195965056466
+          }
+        },
+        "at_least_1_ms": {
+          "queries": 64,
+          "templates": 30,
+          "mae": 274.6154120060135,
+          "rmse": 483.56203302641916,
+          "ranking": {
+            "n": 64,
+            "spearman": 0.8398351648351646,
+            "kendall_tau": 0.6716269841269841,
+            "pairwise_accuracy": 0.8358134920634921,
+            "distinct_time_pairs": 2016,
+            "separated_runs": {
+              "pairs": 1920,
+              "correct": 1641,
+              "tied_prediction": 0,
+              "accuracy": 0.8546875
+            }
+          }
+        }
+      },
+      "plan_sql": {
+        "features": [
+          "total_cost",
+          "startup_cost",
+          "plan_rows",
+          "plan_width",
+          "node_count",
+          "seq_scan_count",
+          "index_scan_count",
+          "sort_node_count",
+          "aggregate_node_count",
+          "hash_join_count",
+          "merge_join_count",
+          "nested_loop_count",
+          "window_agg_count",
+          "query_length",
+          "token_count",
+          "join_count",
+          "where_count",
+          "group_by_count",
+          "order_by_count",
+          "subquery_count",
+          "aggregate_func_count",
+          "window_func_count"
+        ],
+        "alpha": 0.1,
+        "cv_folds": 5,
+        "cv_mae_ms": 280.44769684102437,
+        "overall": {
+          "queries": 93,
+          "templates": 34,
+          "mae": 193.74957773182243,
+          "rmse": 388.85935852061914
+        },
+        "ranking": {
+          "n": 93,
+          "spearman": 0.9601670054153779,
+          "kendall_tau": 0.8417995089946727,
+          "pairwise_accuracy": 0.914931377188831,
+          "distinct_time_pairs": 4226,
+          "separated_runs": {
+            "pairs": 4025,
+            "correct": 3747,
+            "tied_prediction": 25,
+            "accuracy": 0.9340372670807453
+          }
+        },
+        "macro_mae_ms": 284.89893752183485,
+        "by_template": {
+          "gen_filter_orders": {
+            "queries": 7,
+            "templates": 1,
+            "mae": 0.6627322002653099,
+            "rmse": 1.1720059872687036
+          },
+          "gen_join_customer_orders": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 1.9566009843948151,
+            "rmse": 2.4136000942468447
+          },
+          "gen_join_customer_orders_lineitem": {
+            "queries": 10,
+            "templates": 1,
+            "mae": 503.90169106114917,
+            "rmse": 605.650935188935
+          },
+          "gen_join_supplier_partsupp_part": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 142.9662830013576,
+            "rmse": 146.4390542325173
+          },
+          "gen_lineitem_group_by": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 586.0278736296058,
+            "rmse": 618.0132170526929
+          },
+          "gen_simple_lookup": {
+            "queries": 15,
+            "templates": 1,
+            "mae": 0.010066666666666666,
+            "rmse": 0.01010940156488009
+          },
+          "gen_subquery": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 83.17324504832084,
+            "rmse": 83.17324504832084
+          },
+          "gen_window_function": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 1488.0020525327836,
+            "rmse": 1488.0020525327836
+          },
+          "tpch_q02": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 606.7005875423373,
+            "rmse": 606.7005875423373
+          },
+          "tpch_q03": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 290.36911953209926,
+            "rmse": 290.36911953209926
+          },
+          "tpch_q05": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 407.68934825544596,
+            "rmse": 412.75260708718383
+          },
+          "tpch_q06": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 245.00811854575326,
+            "rmse": 245.1670394305635
+          },
+          "tpch_q07": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 277.22944523937394,
+            "rmse": 277.22944523937394
+          },
+          "tpch_q09": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 1796.8553834557404,
+            "rmse": 1796.8553834557404
+          },
+          "tpch_q10": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 80.0269849189835,
+            "rmse": 81.12900775096993
+          },
+          "tpch_q11": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 52.50420054035715,
+            "rmse": 52.50420054035715
+          },
+          "tpch_q12": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 797.9817733803809,
+            "rmse": 798.2484016287955
+          },
+          "tpch_q14": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 99.188376309246,
+            "rmse": 99.188376309246
+          },
+          "tpch_q15": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 206.94176761599778,
+            "rmse": 206.94176761599778
+          },
+          "tpch_q16": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 12.945256398470576,
+            "rmse": 12.945256398470576
+          },
+          "tpch_q17": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 465.03128993363396,
+            "rmse": 465.03128993363396
+          },
+          "tpch_q18": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 850.8455613444519,
+            "rmse": 850.8455613444519
+          },
+          "tpch_q19": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 3.661400952763227,
+            "rmse": 3.957143511385683
+          },
+          "tpch_q20": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 79.38822912610271,
+            "rmse": 79.38822912610271
+          },
+          "tpch_q21": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 445.2970817295311,
+            "rmse": 445.2970817295311
+          },
+          "tpch_q22": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 136.18442650528925,
+            "rmse": 136.18442650528925
+          },
+          "v2_customer_urgent_orders": {
+            "queries": 3,
+            "templates": 1,
+            "mae": 3.420857789242495,
+            "rmse": 4.457324746531146
+          },
+          "v2_inventory_by_brand": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 1.3214752091952031,
+            "rmse": 1.3433443805724183
+          },
+          "v2_nation_balance": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 0.5137139087187216,
+            "rmse": 0.6285349645398202
+          },
+          "v2_order_price_changes": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 1.0946025379671909,
+            "rmse": 1.3294291872075246
+          },
+          "v2_order_status_totals": {
+            "queries": 1,
+            "templates": 1,
+            "mae": 0.3124460370285851,
+            "rmse": 0.3124460370285851
+          },
+          "v2_part_stock_extremes": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 3.2995438802756394,
+            "rmse": 5.437734485655873
+          },
+          "v2_supplier_ship_modes": {
+            "queries": 4,
+            "templates": 1,
+            "mae": 12.263928593564302,
+            "rmse": 12.345823549662457
+          },
+          "v2_top_parts_by_quantity": {
+            "queries": 2,
+            "templates": 1,
+            "mae": 3.7884113358914946,
+            "rmse": 4.640094756018611
+          }
+        },
+        "by_time": {
+          "under_1_ms": {
+            "queries": 29,
+            "templates": 6,
+            "mae": 0.40333848257865823,
+            "rmse": 0.9718130270813717
+          },
+          "1_to_10_ms": {
+            "queries": 9,
+            "templates": 6,
+            "mae": 2.0883885941344156,
+            "rmse": 3.5222655153935847
+          },
+          "10_to_100_ms": {
+            "queries": 15,
+            "templates": 10,
+            "mae": 17.740982498914168,
+            "rmse": 38.35388129552132
+          },
+          "at_least_100_ms": {
+            "queries": 40,
+            "templates": 20,
+            "mae": 443.0525919558446,
+            "rmse": 592.462541377118
+          }
+        },
+        "at_least_1_ms": {
+          "queries": 64,
+          "templates": 30,
+          "mae": 281.359592391636,
+          "rmse": 468.75252462231873,
+          "ranking": {
+            "n": 64,
+            "spearman": 0.8959249084249084,
+            "kendall_tau": 0.7311507936507937,
+            "pairwise_accuracy": 0.8655753968253969,
+            "distinct_time_pairs": 2016,
+            "separated_runs": {
+              "pairs": 1920,
+              "correct": 1693,
+              "tied_prediction": 0,
+              "accuracy": 0.8817708333333333
+            }
+          }
+        }
+      }
+    },
+    "largest_stage5_error": {
+      "query_id": "tpch_s404_q18",
+      "template_id": "tpch_q18",
+      "actual_ms": 1624.701,
+      "predicted_ms": 279624.9284948165,
+      "absolute_error_ms": 278000.22749481647,
+      "total_cost": 543531.95,
+      "intercept": 1.6785543150565654,
+      "coefficient": 1.9985308507127074e-05,
+      "predicted_log1p": 12.541208019286932,
+      "actual_log1p": 7.39369438635963,
+      "same_cost_training_queries": [
+        {
+          "query_id": "tpch_s101_q18",
+          "execution_time_ms": 1541.768
+        },
+        {
+          "query_id": "tpch_s202_q18",
+          "execution_time_ms": 1585.124
+        },
+        {
+          "query_id": "tpch_s303_q18",
+          "execution_time_ms": 1711.97
+        }
+      ]
+    }
+  }
+}
