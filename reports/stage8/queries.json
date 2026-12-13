@@ -1,0 +1,498 @@
+[
+  {
+    "id": "v2_part_stock_extremes_14000_1024",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 15024 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "tpch_s202_q09",
+    "template_id": "tpch_q09",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q09",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tnation,\n\to_year,\n\tsum(amount) as sum_profit\nfrom\n\t(\n\t\tselect\n\t\t\tn_name as nation,\n\t\t\textract(year from o_orderdate) as o_year,\n\t\t\tl_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount\n\t\tfrom\n\t\t\tpart,\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\tpartsupp,\n\t\t\torders,\n\t\t\tnation\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand ps_suppkey = l_suppkey\n\t\t\tand ps_partkey = l_partkey\n\t\t\tand p_partkey = l_partkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand s_nationkey = n_nationkey\n\t\t\tand p_name like '%salmon%'\n\t) as profit\ngroup by\n\tnation,\n\to_year\norder by\n\tnation,\n\to_year desc;"
+  },
+  {
+    "id": "tpch_s505_q09",
+    "template_id": "tpch_q09",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q09",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tnation,\n\to_year,\n\tsum(amount) as sum_profit\nfrom\n\t(\n\t\tselect\n\t\t\tn_name as nation,\n\t\t\textract(year from o_orderdate) as o_year,\n\t\t\tl_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount\n\t\tfrom\n\t\t\tpart,\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\tpartsupp,\n\t\t\torders,\n\t\t\tnation\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand ps_suppkey = l_suppkey\n\t\t\tand ps_partkey = l_partkey\n\t\t\tand p_partkey = l_partkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand s_nationkey = n_nationkey\n\t\t\tand p_name like '%antique%'\n\t) as profit\ngroup by\n\tnation,\n\to_year\norder by\n\tnation,\n\to_year desc;"
+  },
+  {
+    "id": "tpch_s404_q01",
+    "template_id": "tpch_q01",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q01",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tl_returnflag,\n\tl_linestatus,\n\tsum(l_quantity) as sum_qty,\n\tsum(l_extendedprice) as sum_base_price,\n\tsum(l_extendedprice * (1 - l_discount)) as sum_disc_price,\n\tsum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,\n\tavg(l_quantity) as avg_qty,\n\tavg(l_extendedprice) as avg_price,\n\tavg(l_discount) as avg_disc,\n\tcount(*) as count_order\nfrom\n\tlineitem\nwhere\n\tl_shipdate <= date '1998-12-01' - INTERVAL '68 day'\ngroup by\n\tl_returnflag,\n\tl_linestatus\norder by\n\tl_returnflag,\n\tl_linestatus;"
+  },
+  {
+    "id": "q0163",
+    "template_id": "gen_window_function",
+    "source": "generator",
+    "query_type": "window_function",
+    "expected_complexity": "heavy",
+    "sql": "SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1997-01-01';"
+  },
+  {
+    "id": "tpch_s202_q21",
+    "template_id": "tpch_q21",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q21",
+    "expected_complexity": "heavy",
+    "sql": "select\n\ts_name,\n\tcount(*) as numwait\nfrom\n\tsupplier,\n\tlineitem l1,\n\torders,\n\tnation\nwhere\n\ts_suppkey = l1.l_suppkey\n\tand o_orderkey = l1.l_orderkey\n\tand o_orderstatus = 'F'\n\tand l1.l_receiptdate > l1.l_commitdate\n\tand exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l2\n\t\twhere\n\t\t\tl2.l_orderkey = l1.l_orderkey\n\t\t\tand l2.l_suppkey <> l1.l_suppkey\n\t)\n\tand not exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l3\n\t\twhere\n\t\t\tl3.l_orderkey = l1.l_orderkey\n\t\t\tand l3.l_suppkey <> l1.l_suppkey\n\t\t\tand l3.l_receiptdate > l3.l_commitdate\n\t)\n\tand s_nationkey = n_nationkey\n\tand n_name = 'CHINA'\ngroup by\n\ts_name\norder by\n\tnumwait desc,\n\ts_name\nLIMIT 100;"
+  },
+  {
+    "id": "tpch_s404_q19",
+    "template_id": "tpch_q19",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q19",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsum(l_extendedprice* (1 - l_discount)) as revenue\nfrom\n\tlineitem,\n\tpart\nwhere\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#14'\n\t\tand p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')\n\t\tand l_quantity >= 9 and l_quantity <= 9 + 10\n\t\tand p_size between 1 and 5\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#35'\n\t\tand p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')\n\t\tand l_quantity >= 11 and l_quantity <= 11 + 10\n\t\tand p_size between 1 and 10\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#55'\n\t\tand p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')\n\t\tand l_quantity >= 22 and l_quantity <= 22 + 10\n\t\tand p_size between 1 and 15\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t);"
+  },
+  {
+    "id": "tpch_s404_q16",
+    "template_id": "tpch_q16",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q16",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tp_brand,\n\tp_type,\n\tp_size,\n\tcount(distinct ps_suppkey) as supplier_cnt\nfrom\n\tpartsupp,\n\tpart\nwhere\n\tp_partkey = ps_partkey\n\tand p_brand <> 'Brand#11'\n\tand p_type not like 'PROMO BURNISHED%'\n\tand p_size in (1, 34, 24, 48, 46, 44, 45, 14)\n\tand ps_suppkey not in (\n\t\tselect\n\t\t\ts_suppkey\n\t\tfrom\n\t\t\tsupplier\n\t\twhere\n\t\t\ts_comment like '%Customer%Complaints%'\n\t)\ngroup by\n\tp_brand,\n\tp_type,\n\tp_size\norder by\n\tsupplier_cnt desc,\n\tp_brand,\n\tp_type,\n\tp_size;"
+  },
+  {
+    "id": "tpch_s505_q21",
+    "template_id": "tpch_q21",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q21",
+    "expected_complexity": "heavy",
+    "sql": "select\n\ts_name,\n\tcount(*) as numwait\nfrom\n\tsupplier,\n\tlineitem l1,\n\torders,\n\tnation\nwhere\n\ts_suppkey = l1.l_suppkey\n\tand o_orderkey = l1.l_orderkey\n\tand o_orderstatus = 'F'\n\tand l1.l_receiptdate > l1.l_commitdate\n\tand exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l2\n\t\twhere\n\t\t\tl2.l_orderkey = l1.l_orderkey\n\t\t\tand l2.l_suppkey <> l1.l_suppkey\n\t)\n\tand not exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l3\n\t\twhere\n\t\t\tl3.l_orderkey = l1.l_orderkey\n\t\t\tand l3.l_suppkey <> l1.l_suppkey\n\t\t\tand l3.l_receiptdate > l3.l_commitdate\n\t)\n\tand s_nationkey = n_nationkey\n\tand n_name = 'SAUDI ARABIA'\ngroup by\n\ts_name\norder by\n\tnumwait desc,\n\ts_name\nLIMIT 100;"
+  },
+  {
+    "id": "v2_inventory_by_brand_110000_2048",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 112048 GROUP BY p_brand;"
+  },
+  {
+    "id": "q0159",
+    "template_id": "gen_window_function",
+    "source": "generator",
+    "query_type": "window_function",
+    "expected_complexity": "heavy",
+    "sql": "SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1993-01-01';"
+  },
+  {
+    "id": "tpch_s202_q01",
+    "template_id": "tpch_q01",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q01",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tl_returnflag,\n\tl_linestatus,\n\tsum(l_quantity) as sum_qty,\n\tsum(l_extendedprice) as sum_base_price,\n\tsum(l_extendedprice * (1 - l_discount)) as sum_disc_price,\n\tsum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,\n\tavg(l_quantity) as avg_qty,\n\tavg(l_extendedprice) as avg_price,\n\tavg(l_discount) as avg_disc,\n\tcount(*) as count_order\nfrom\n\tlineitem\nwhere\n\tl_shipdate <= date '1998-12-01' - INTERVAL '94 day'\ngroup by\n\tl_returnflag,\n\tl_linestatus\norder by\n\tl_returnflag,\n\tl_linestatus;"
+  },
+  {
+    "id": "v2_inventory_by_brand_14000_1024",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 15024 GROUP BY p_brand;"
+  },
+  {
+    "id": "v2_inventory_by_brand_14000_512",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 14512 GROUP BY p_brand;"
+  },
+  {
+    "id": "v2_part_stock_extremes_14000_4096",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 18096 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "tpch_s505_q16",
+    "template_id": "tpch_q16",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q16",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tp_brand,\n\tp_type,\n\tp_size,\n\tcount(distinct ps_suppkey) as supplier_cnt\nfrom\n\tpartsupp,\n\tpart\nwhere\n\tp_partkey = ps_partkey\n\tand p_brand <> 'Brand#55'\n\tand p_type not like 'LARGE POLISHED%'\n\tand p_size in (38, 42, 2, 24, 45, 20, 11, 27)\n\tand ps_suppkey not in (\n\t\tselect\n\t\t\ts_suppkey\n\t\tfrom\n\t\t\tsupplier\n\t\twhere\n\t\t\ts_comment like '%Customer%Complaints%'\n\t)\ngroup by\n\tp_brand,\n\tp_type,\n\tp_size\norder by\n\tsupplier_cnt desc,\n\tp_brand,\n\tp_type,\n\tp_size;"
+  },
+  {
+    "id": "tpch_s101_q15",
+    "template_id": "tpch_q15",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q15",
+    "expected_complexity": "heavy",
+    "sql": "with revenue0 (supplier_no, total_revenue) as (\nselect\n\t\tl_suppkey,\n\t\tsum(l_extendedprice * (1 - l_discount))\n\tfrom\n\t\tlineitem\n\twhere\n\t\tl_shipdate >= date '1995-05-01'\n\t\tand l_shipdate < date '1995-05-01' + INTERVAL '3 month'\n\tgroup by\n\t\tl_suppkey\n)\nselect\n\ts_suppkey,\n\ts_name,\n\ts_address,\n\ts_phone,\n\ttotal_revenue\nfrom\n\tsupplier,\n\trevenue0\nwhere\n\ts_suppkey = supplier_no\n\tand total_revenue = (\n\t\tselect\n\t\t\tmax(total_revenue)\n\t\tfrom\n\t\t\trevenue0\n\t)\norder by\n\ts_suppkey;"
+  },
+  {
+    "id": "tpch_s404_q07",
+    "template_id": "tpch_q07",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q07",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsupp_nation,\n\tcust_nation,\n\tl_year,\n\tsum(volume) as revenue\nfrom\n\t(\n\t\tselect\n\t\t\tn1.n_name as supp_nation,\n\t\t\tn2.n_name as cust_nation,\n\t\t\textract(year from l_shipdate) as l_year,\n\t\t\tl_extendedprice * (1 - l_discount) as volume\n\t\tfrom\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\torders,\n\t\t\tcustomer,\n\t\t\tnation n1,\n\t\t\tnation n2\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand c_custkey = o_custkey\n\t\t\tand s_nationkey = n1.n_nationkey\n\t\t\tand c_nationkey = n2.n_nationkey\n\t\t\tand (\n\t\t\t\t(n1.n_name = 'FRANCE' and n2.n_name = 'IRAN')\n\t\t\t\tor (n1.n_name = 'IRAN' and n2.n_name = 'FRANCE')\n\t\t\t)\n\t\t\tand l_shipdate between date '1995-01-01' and date '1996-12-31'\n\t) as shipping\ngroup by\n\tsupp_nation,\n\tcust_nation,\n\tl_year\norder by\n\tsupp_nation,\n\tcust_nation,\n\tl_year;"
+  },
+  {
+    "id": "tpch_s101_q21",
+    "template_id": "tpch_q21",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q21",
+    "expected_complexity": "heavy",
+    "sql": "select\n\ts_name,\n\tcount(*) as numwait\nfrom\n\tsupplier,\n\tlineitem l1,\n\torders,\n\tnation\nwhere\n\ts_suppkey = l1.l_suppkey\n\tand o_orderkey = l1.l_orderkey\n\tand o_orderstatus = 'F'\n\tand l1.l_receiptdate > l1.l_commitdate\n\tand exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l2\n\t\twhere\n\t\t\tl2.l_orderkey = l1.l_orderkey\n\t\t\tand l2.l_suppkey <> l1.l_suppkey\n\t)\n\tand not exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l3\n\t\twhere\n\t\t\tl3.l_orderkey = l1.l_orderkey\n\t\t\tand l3.l_suppkey <> l1.l_suppkey\n\t\t\tand l3.l_receiptdate > l3.l_commitdate\n\t)\n\tand s_nationkey = n_nationkey\n\tand n_name = 'INDONESIA'\ngroup by\n\ts_name\norder by\n\tnumwait desc,\n\ts_name\nLIMIT 100;"
+  },
+  {
+    "id": "tpch_s505_q19",
+    "template_id": "tpch_q19",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q19",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsum(l_extendedprice* (1 - l_discount)) as revenue\nfrom\n\tlineitem,\n\tpart\nwhere\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#45'\n\t\tand p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')\n\t\tand l_quantity >= 1 and l_quantity <= 1 + 10\n\t\tand p_size between 1 and 5\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#53'\n\t\tand p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')\n\t\tand l_quantity >= 14 and l_quantity <= 14 + 10\n\t\tand p_size between 1 and 10\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#52'\n\t\tand p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')\n\t\tand l_quantity >= 22 and l_quantity <= 22 + 10\n\t\tand p_size between 1 and 15\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t);"
+  },
+  {
+    "id": "v2_inventory_by_brand_110000_8192",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 118192 GROUP BY p_brand;"
+  },
+  {
+    "id": "q0158",
+    "template_id": "gen_window_function",
+    "source": "generator",
+    "query_type": "window_function",
+    "expected_complexity": "heavy",
+    "sql": "SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1992-01-01';"
+  },
+  {
+    "id": "v2_part_stock_extremes_110000_4096",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 114096 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "v2_part_stock_extremes_14000_16384",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 30384 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "q0160",
+    "template_id": "gen_window_function",
+    "source": "generator",
+    "query_type": "window_function",
+    "expected_complexity": "heavy",
+    "sql": "SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1994-01-01';"
+  },
+  {
+    "id": "v2_inventory_by_brand_110000_256",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 110256 GROUP BY p_brand;"
+  },
+  {
+    "id": "v2_inventory_by_brand_110000_4096",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 114096 GROUP BY p_brand;"
+  },
+  {
+    "id": "tpch_s303_q01",
+    "template_id": "tpch_q01",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q01",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tl_returnflag,\n\tl_linestatus,\n\tsum(l_quantity) as sum_qty,\n\tsum(l_extendedprice) as sum_base_price,\n\tsum(l_extendedprice * (1 - l_discount)) as sum_disc_price,\n\tsum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,\n\tavg(l_quantity) as avg_qty,\n\tavg(l_extendedprice) as avg_price,\n\tavg(l_discount) as avg_disc,\n\tcount(*) as count_order\nfrom\n\tlineitem\nwhere\n\tl_shipdate <= date '1998-12-01' - INTERVAL '112 day'\ngroup by\n\tl_returnflag,\n\tl_linestatus\norder by\n\tl_returnflag,\n\tl_linestatus;"
+  },
+  {
+    "id": "tpch_s101_q01",
+    "template_id": "tpch_q01",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q01",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tl_returnflag,\n\tl_linestatus,\n\tsum(l_quantity) as sum_qty,\n\tsum(l_extendedprice) as sum_base_price,\n\tsum(l_extendedprice * (1 - l_discount)) as sum_disc_price,\n\tsum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,\n\tavg(l_quantity) as avg_qty,\n\tavg(l_extendedprice) as avg_price,\n\tavg(l_discount) as avg_disc,\n\tcount(*) as count_order\nfrom\n\tlineitem\nwhere\n\tl_shipdate <= date '1998-12-01' - INTERVAL '77 day'\ngroup by\n\tl_returnflag,\n\tl_linestatus\norder by\n\tl_returnflag,\n\tl_linestatus;"
+  },
+  {
+    "id": "tpch_s202_q19",
+    "template_id": "tpch_q19",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q19",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsum(l_extendedprice* (1 - l_discount)) as revenue\nfrom\n\tlineitem,\n\tpart\nwhere\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#32'\n\t\tand p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')\n\t\tand l_quantity >= 5 and l_quantity <= 5 + 10\n\t\tand p_size between 1 and 5\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#45'\n\t\tand p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')\n\t\tand l_quantity >= 16 and l_quantity <= 16 + 10\n\t\tand p_size between 1 and 10\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#55'\n\t\tand p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')\n\t\tand l_quantity >= 21 and l_quantity <= 21 + 10\n\t\tand p_size between 1 and 15\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t);"
+  },
+  {
+    "id": "tpch_s303_q21",
+    "template_id": "tpch_q21",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q21",
+    "expected_complexity": "heavy",
+    "sql": "select\n\ts_name,\n\tcount(*) as numwait\nfrom\n\tsupplier,\n\tlineitem l1,\n\torders,\n\tnation\nwhere\n\ts_suppkey = l1.l_suppkey\n\tand o_orderkey = l1.l_orderkey\n\tand o_orderstatus = 'F'\n\tand l1.l_receiptdate > l1.l_commitdate\n\tand exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l2\n\t\twhere\n\t\t\tl2.l_orderkey = l1.l_orderkey\n\t\t\tand l2.l_suppkey <> l1.l_suppkey\n\t)\n\tand not exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l3\n\t\twhere\n\t\t\tl3.l_orderkey = l1.l_orderkey\n\t\t\tand l3.l_suppkey <> l1.l_suppkey\n\t\t\tand l3.l_receiptdate > l3.l_commitdate\n\t)\n\tand s_nationkey = n_nationkey\n\tand n_name = 'BRAZIL'\ngroup by\n\ts_name\norder by\n\tnumwait desc,\n\ts_name\nLIMIT 100;"
+  },
+  {
+    "id": "tpch_s303_q07",
+    "template_id": "tpch_q07",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q07",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsupp_nation,\n\tcust_nation,\n\tl_year,\n\tsum(volume) as revenue\nfrom\n\t(\n\t\tselect\n\t\t\tn1.n_name as supp_nation,\n\t\t\tn2.n_name as cust_nation,\n\t\t\textract(year from l_shipdate) as l_year,\n\t\t\tl_extendedprice * (1 - l_discount) as volume\n\t\tfrom\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\torders,\n\t\t\tcustomer,\n\t\t\tnation n1,\n\t\t\tnation n2\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand c_custkey = o_custkey\n\t\t\tand s_nationkey = n1.n_nationkey\n\t\t\tand c_nationkey = n2.n_nationkey\n\t\t\tand (\n\t\t\t\t(n1.n_name = 'PERU' and n2.n_name = 'SAUDI ARABIA')\n\t\t\t\tor (n1.n_name = 'SAUDI ARABIA' and n2.n_name = 'PERU')\n\t\t\t)\n\t\t\tand l_shipdate between date '1995-01-01' and date '1996-12-31'\n\t) as shipping\ngroup by\n\tsupp_nation,\n\tcust_nation,\n\tl_year\norder by\n\tsupp_nation,\n\tcust_nation,\n\tl_year;"
+  },
+  {
+    "id": "q0161",
+    "template_id": "gen_window_function",
+    "source": "generator",
+    "query_type": "window_function",
+    "expected_complexity": "heavy",
+    "sql": "SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1995-01-01';"
+  },
+  {
+    "id": "v2_inventory_by_brand_14000_256",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 14256 GROUP BY p_brand;"
+  },
+  {
+    "id": "v2_part_stock_extremes_14000_8192",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 22192 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "v2_part_stock_extremes_110000_1024",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 111024 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "v2_inventory_by_brand_14000_4096",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 18096 GROUP BY p_brand;"
+  },
+  {
+    "id": "tpch_s202_q07",
+    "template_id": "tpch_q07",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q07",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsupp_nation,\n\tcust_nation,\n\tl_year,\n\tsum(volume) as revenue\nfrom\n\t(\n\t\tselect\n\t\t\tn1.n_name as supp_nation,\n\t\t\tn2.n_name as cust_nation,\n\t\t\textract(year from l_shipdate) as l_year,\n\t\t\tl_extendedprice * (1 - l_discount) as volume\n\t\tfrom\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\torders,\n\t\t\tcustomer,\n\t\t\tnation n1,\n\t\t\tnation n2\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand c_custkey = o_custkey\n\t\t\tand s_nationkey = n1.n_nationkey\n\t\t\tand c_nationkey = n2.n_nationkey\n\t\t\tand (\n\t\t\t\t(n1.n_name = 'CANADA' and n2.n_name = 'ETHIOPIA')\n\t\t\t\tor (n1.n_name = 'ETHIOPIA' and n2.n_name = 'CANADA')\n\t\t\t)\n\t\t\tand l_shipdate between date '1995-01-01' and date '1996-12-31'\n\t) as shipping\ngroup by\n\tsupp_nation,\n\tcust_nation,\n\tl_year\norder by\n\tsupp_nation,\n\tcust_nation,\n\tl_year;"
+  },
+  {
+    "id": "tpch_s303_q16",
+    "template_id": "tpch_q16",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q16",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tp_brand,\n\tp_type,\n\tp_size,\n\tcount(distinct ps_suppkey) as supplier_cnt\nfrom\n\tpartsupp,\n\tpart\nwhere\n\tp_partkey = ps_partkey\n\tand p_brand <> 'Brand#22'\n\tand p_type not like 'SMALL ANODIZED%'\n\tand p_size in (13, 26, 7, 25, 47, 23, 36, 45)\n\tand ps_suppkey not in (\n\t\tselect\n\t\t\ts_suppkey\n\t\tfrom\n\t\t\tsupplier\n\t\twhere\n\t\t\ts_comment like '%Customer%Complaints%'\n\t)\ngroup by\n\tp_brand,\n\tp_type,\n\tp_size\norder by\n\tsupplier_cnt desc,\n\tp_brand,\n\tp_type,\n\tp_size;"
+  },
+  {
+    "id": "tpch_s404_q09",
+    "template_id": "tpch_q09",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q09",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tnation,\n\to_year,\n\tsum(amount) as sum_profit\nfrom\n\t(\n\t\tselect\n\t\t\tn_name as nation,\n\t\t\textract(year from o_orderdate) as o_year,\n\t\t\tl_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount\n\t\tfrom\n\t\t\tpart,\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\tpartsupp,\n\t\t\torders,\n\t\t\tnation\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand ps_suppkey = l_suppkey\n\t\t\tand ps_partkey = l_partkey\n\t\t\tand p_partkey = l_partkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand s_nationkey = n_nationkey\n\t\t\tand p_name like '%navy%'\n\t) as profit\ngroup by\n\tnation,\n\to_year\norder by\n\tnation,\n\to_year desc;"
+  },
+  {
+    "id": "tpch_s303_q09",
+    "template_id": "tpch_q09",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q09",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tnation,\n\to_year,\n\tsum(amount) as sum_profit\nfrom\n\t(\n\t\tselect\n\t\t\tn_name as nation,\n\t\t\textract(year from o_orderdate) as o_year,\n\t\t\tl_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount\n\t\tfrom\n\t\t\tpart,\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\tpartsupp,\n\t\t\torders,\n\t\t\tnation\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand ps_suppkey = l_suppkey\n\t\t\tand ps_partkey = l_partkey\n\t\t\tand p_partkey = l_partkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand s_nationkey = n_nationkey\n\t\t\tand p_name like '%cream%'\n\t) as profit\ngroup by\n\tnation,\n\to_year\norder by\n\tnation,\n\to_year desc;"
+  },
+  {
+    "id": "tpch_s505_q01",
+    "template_id": "tpch_q01",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q01",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tl_returnflag,\n\tl_linestatus,\n\tsum(l_quantity) as sum_qty,\n\tsum(l_extendedprice) as sum_base_price,\n\tsum(l_extendedprice * (1 - l_discount)) as sum_disc_price,\n\tsum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,\n\tavg(l_quantity) as avg_qty,\n\tavg(l_extendedprice) as avg_price,\n\tavg(l_discount) as avg_disc,\n\tcount(*) as count_order\nfrom\n\tlineitem\nwhere\n\tl_shipdate <= date '1998-12-01' - INTERVAL '86 day'\ngroup by\n\tl_returnflag,\n\tl_linestatus\norder by\n\tl_returnflag,\n\tl_linestatus;"
+  },
+  {
+    "id": "v2_inventory_by_brand_14000_2048",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 16048 GROUP BY p_brand;"
+  },
+  {
+    "id": "tpch_s404_q21",
+    "template_id": "tpch_q21",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q21",
+    "expected_complexity": "heavy",
+    "sql": "select\n\ts_name,\n\tcount(*) as numwait\nfrom\n\tsupplier,\n\tlineitem l1,\n\torders,\n\tnation\nwhere\n\ts_suppkey = l1.l_suppkey\n\tand o_orderkey = l1.l_orderkey\n\tand o_orderstatus = 'F'\n\tand l1.l_receiptdate > l1.l_commitdate\n\tand exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l2\n\t\twhere\n\t\t\tl2.l_orderkey = l1.l_orderkey\n\t\t\tand l2.l_suppkey <> l1.l_suppkey\n\t)\n\tand not exists (\n\t\tselect\n\t\t\t*\n\t\tfrom\n\t\t\tlineitem l3\n\t\twhere\n\t\t\tl3.l_orderkey = l1.l_orderkey\n\t\t\tand l3.l_suppkey <> l1.l_suppkey\n\t\t\tand l3.l_receiptdate > l3.l_commitdate\n\t)\n\tand s_nationkey = n_nationkey\n\tand n_name = 'IRAQ'\ngroup by\n\ts_name\norder by\n\tnumwait desc,\n\ts_name\nLIMIT 100;"
+  },
+  {
+    "id": "tpch_s505_q07",
+    "template_id": "tpch_q07",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q07",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsupp_nation,\n\tcust_nation,\n\tl_year,\n\tsum(volume) as revenue\nfrom\n\t(\n\t\tselect\n\t\t\tn1.n_name as supp_nation,\n\t\t\tn2.n_name as cust_nation,\n\t\t\textract(year from l_shipdate) as l_year,\n\t\t\tl_extendedprice * (1 - l_discount) as volume\n\t\tfrom\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\torders,\n\t\t\tcustomer,\n\t\t\tnation n1,\n\t\t\tnation n2\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand c_custkey = o_custkey\n\t\t\tand s_nationkey = n1.n_nationkey\n\t\t\tand c_nationkey = n2.n_nationkey\n\t\t\tand (\n\t\t\t\t(n1.n_name = 'SAUDI ARABIA' and n2.n_name = 'ARGENTINA')\n\t\t\t\tor (n1.n_name = 'ARGENTINA' and n2.n_name = 'SAUDI ARABIA')\n\t\t\t)\n\t\t\tand l_shipdate between date '1995-01-01' and date '1996-12-31'\n\t) as shipping\ngroup by\n\tsupp_nation,\n\tcust_nation,\n\tl_year\norder by\n\tsupp_nation,\n\tcust_nation,\n\tl_year;"
+  },
+  {
+    "id": "v2_part_stock_extremes_14000_2048",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 16048 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "v2_inventory_by_brand_14000_8192",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 22192 GROUP BY p_brand;"
+  },
+  {
+    "id": "tpch_s202_q15",
+    "template_id": "tpch_q15",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q15",
+    "expected_complexity": "heavy",
+    "sql": "with revenue0 (supplier_no, total_revenue) as (\nselect\n\t\tl_suppkey,\n\t\tsum(l_extendedprice * (1 - l_discount))\n\tfrom\n\t\tlineitem\n\twhere\n\t\tl_shipdate >= date '1997-10-01'\n\t\tand l_shipdate < date '1997-10-01' + INTERVAL '3 month'\n\tgroup by\n\t\tl_suppkey\n)\nselect\n\ts_suppkey,\n\ts_name,\n\ts_address,\n\ts_phone,\n\ttotal_revenue\nfrom\n\tsupplier,\n\trevenue0\nwhere\n\ts_suppkey = supplier_no\n\tand total_revenue = (\n\t\tselect\n\t\t\tmax(total_revenue)\n\t\tfrom\n\t\t\trevenue0\n\t)\norder by\n\ts_suppkey;"
+  },
+  {
+    "id": "v2_inventory_by_brand_110000_512",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 110512 GROUP BY p_brand;"
+  },
+  {
+    "id": "tpch_s202_q16",
+    "template_id": "tpch_q16",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q16",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tp_brand,\n\tp_type,\n\tp_size,\n\tcount(distinct ps_suppkey) as supplier_cnt\nfrom\n\tpartsupp,\n\tpart\nwhere\n\tp_partkey = ps_partkey\n\tand p_brand <> 'Brand#33'\n\tand p_type not like 'MEDIUM POLISHED%'\n\tand p_size in (26, 18, 37, 49, 48, 47, 1, 32)\n\tand ps_suppkey not in (\n\t\tselect\n\t\t\ts_suppkey\n\t\tfrom\n\t\t\tsupplier\n\t\twhere\n\t\t\ts_comment like '%Customer%Complaints%'\n\t)\ngroup by\n\tp_brand,\n\tp_type,\n\tp_size\norder by\n\tsupplier_cnt desc,\n\tp_brand,\n\tp_type,\n\tp_size;"
+  },
+  {
+    "id": "q0162",
+    "template_id": "gen_window_function",
+    "source": "generator",
+    "query_type": "window_function",
+    "expected_complexity": "heavy",
+    "sql": "SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1996-01-01';"
+  },
+  {
+    "id": "v2_part_stock_extremes_110000_8192",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 118192 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "tpch_s101_q19",
+    "template_id": "tpch_q19",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q19",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsum(l_extendedprice* (1 - l_discount)) as revenue\nfrom\n\tlineitem,\n\tpart\nwhere\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#41'\n\t\tand p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')\n\t\tand l_quantity >= 3 and l_quantity <= 3 + 10\n\t\tand p_size between 1 and 5\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#23'\n\t\tand p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')\n\t\tand l_quantity >= 13 and l_quantity <= 13 + 10\n\t\tand p_size between 1 and 10\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#53'\n\t\tand p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')\n\t\tand l_quantity >= 20 and l_quantity <= 20 + 10\n\t\tand p_size between 1 and 15\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t);"
+  },
+  {
+    "id": "v2_part_stock_extremes_110000_512",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 110512 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "v2_inventory_by_brand_110000_1024",
+    "template_id": "v2_inventory_by_brand",
+    "source": "generator",
+    "query_type": "inventory_by_brand",
+    "expected_complexity": null,
+    "sql": "SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 111024 GROUP BY p_brand;"
+  },
+  {
+    "id": "tpch_s101_q09",
+    "template_id": "tpch_q09",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q09",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tnation,\n\to_year,\n\tsum(amount) as sum_profit\nfrom\n\t(\n\t\tselect\n\t\t\tn_name as nation,\n\t\t\textract(year from o_orderdate) as o_year,\n\t\t\tl_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount\n\t\tfrom\n\t\t\tpart,\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\tpartsupp,\n\t\t\torders,\n\t\t\tnation\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand ps_suppkey = l_suppkey\n\t\t\tand ps_partkey = l_partkey\n\t\t\tand p_partkey = l_partkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand s_nationkey = n_nationkey\n\t\t\tand p_name like '%indian%'\n\t) as profit\ngroup by\n\tnation,\n\to_year\norder by\n\tnation,\n\to_year desc;"
+  },
+  {
+    "id": "tpch_s101_q16",
+    "template_id": "tpch_q16",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q16",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tp_brand,\n\tp_type,\n\tp_size,\n\tcount(distinct ps_suppkey) as supplier_cnt\nfrom\n\tpartsupp,\n\tpart\nwhere\n\tp_partkey = ps_partkey\n\tand p_brand <> 'Brand#44'\n\tand p_type not like 'ECONOMY BURNISHED%'\n\tand p_size in (38, 10, 20, 26, 49, 4, 16, 3)\n\tand ps_suppkey not in (\n\t\tselect\n\t\t\ts_suppkey\n\t\tfrom\n\t\t\tsupplier\n\t\twhere\n\t\t\ts_comment like '%Customer%Complaints%'\n\t)\ngroup by\n\tp_brand,\n\tp_type,\n\tp_size\norder by\n\tsupplier_cnt desc,\n\tp_brand,\n\tp_type,\n\tp_size;"
+  },
+  {
+    "id": "v2_part_stock_extremes_110000_2048",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 112048 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "tpch_s101_q07",
+    "template_id": "tpch_q07",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q07",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsupp_nation,\n\tcust_nation,\n\tl_year,\n\tsum(volume) as revenue\nfrom\n\t(\n\t\tselect\n\t\t\tn1.n_name as supp_nation,\n\t\t\tn2.n_name as cust_nation,\n\t\t\textract(year from l_shipdate) as l_year,\n\t\t\tl_extendedprice * (1 - l_discount) as volume\n\t\tfrom\n\t\t\tsupplier,\n\t\t\tlineitem,\n\t\t\torders,\n\t\t\tcustomer,\n\t\t\tnation n1,\n\t\t\tnation n2\n\t\twhere\n\t\t\ts_suppkey = l_suppkey\n\t\t\tand o_orderkey = l_orderkey\n\t\t\tand c_custkey = o_custkey\n\t\t\tand s_nationkey = n1.n_nationkey\n\t\t\tand c_nationkey = n2.n_nationkey\n\t\t\tand (\n\t\t\t\t(n1.n_name = 'KENYA' and n2.n_name = 'MOROCCO')\n\t\t\t\tor (n1.n_name = 'MOROCCO' and n2.n_name = 'KENYA')\n\t\t\t)\n\t\t\tand l_shipdate between date '1995-01-01' and date '1996-12-31'\n\t) as shipping\ngroup by\n\tsupp_nation,\n\tcust_nation,\n\tl_year\norder by\n\tsupp_nation,\n\tcust_nation,\n\tl_year;"
+  },
+  {
+    "id": "v2_part_stock_extremes_110000_16384",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 126384 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  },
+  {
+    "id": "tpch_s303_q19",
+    "template_id": "tpch_q19",
+    "source": "tpch_qgen",
+    "query_type": "tpch_standard_q19",
+    "expected_complexity": "heavy",
+    "sql": "select\n\tsum(l_extendedprice* (1 - l_discount)) as revenue\nfrom\n\tlineitem,\n\tpart\nwhere\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#23'\n\t\tand p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')\n\t\tand l_quantity >= 7 and l_quantity <= 7 + 10\n\t\tand p_size between 1 and 5\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#13'\n\t\tand p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')\n\t\tand l_quantity >= 19 and l_quantity <= 19 + 10\n\t\tand p_size between 1 and 10\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t)\n\tor\n\t(\n\t\tp_partkey = l_partkey\n\t\tand p_brand = 'Brand#52'\n\t\tand p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')\n\t\tand l_quantity >= 21 and l_quantity <= 21 + 10\n\t\tand p_size between 1 and 15\n\t\tand l_shipmode in ('AIR', 'AIR REG')\n\t\tand l_shipinstruct = 'DELIVER IN PERSON'\n\t);"
+  },
+  {
+    "id": "v2_part_stock_extremes_14000_512",
+    "template_id": "v2_part_stock_extremes",
+    "source": "generator",
+    "query_type": "part_stock_extremes",
+    "expected_complexity": null,
+    "sql": "SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 14512 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;"
+  }
+]

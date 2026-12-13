@@ -1,0 +1,148 @@
+{
+  "model_sha256": "e48e762b53c6a85f1efd1724709f050b8eb0a354b145efbe0c0595e9416d5af8",
+  "planned_queries": 62,
+  "paired_queries": 62,
+  "scales": {
+    "sf1": {
+      "lineitem_rows": 6001215,
+      "orders_rows": 1500000,
+      "failed": [],
+      "ridge": {
+        "mae": 631.3236065057363,
+        "rmse": 1139.1088507741904,
+        "ranking": {
+          "n": 62,
+          "spearman": 0.6957014429251341,
+          "kendall_tau": 0.5980962453728187,
+          "pairwise_accuracy": 0.7990481226864093,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1792,
+            "correct": 1455,
+            "tied_prediction": 0,
+            "accuracy": 0.8119419642857143
+          }
+        }
+      },
+      "total_cost": {
+        "mae": 770.4021854766646,
+        "rmse": 1428.1543239911664,
+        "ranking": {
+          "n": 62,
+          "spearman": 0.8950253773155649,
+          "kendall_tau": 0.7242867492242024,
+          "pairwise_accuracy": 0.8601269169751454,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1792,
+            "correct": 1579,
+            "tied_prediction": 5,
+            "accuracy": 0.8825334821428571
+          }
+        }
+      }
+    },
+    "sf2": {
+      "lineitem_rows": 11997996,
+      "orders_rows": 3000000,
+      "failed": [],
+      "ridge": {
+        "mae": 1651.7537617653074,
+        "rmse": 2860.3398008271047,
+        "ranking": {
+          "n": 62,
+          "spearman": 0.7151922641081817,
+          "kendall_tau": 0.6245372818614491,
+          "pairwise_accuracy": 0.8122686409307245,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1828,
+            "correct": 1501,
+            "tied_prediction": 0,
+            "accuracy": 0.8211159737417943
+          }
+        }
+      },
+      "total_cost": {
+        "mae": 1446241.0646536702,
+        "rmse": 5057557.235070981,
+        "ranking": {
+          "n": 62,
+          "spearman": 0.9073960973995067,
+          "kendall_tau": 0.7476851464091253,
+          "pairwise_accuracy": 0.8717609730301428,
+          "distinct_time_pairs": 1891,
+          "separated_runs": {
+            "pairs": 1828,
+            "correct": 1610,
+            "tied_prediction": 8,
+            "accuracy": 0.8829321663019694
+          }
+        }
+      }
+    }
+  },
+  "case": {
+    "query_id": "tpch_s404_q01",
+    "error_change_ms": 4038.341472438764,
+    "plan_structure_changed": false,
+    "sf1": {
+      "template_id": "tpch_q01",
+      "execution_time_ms": 4195.072,
+      "total_cost": 381870.92,
+      "ridge_predicted_ms": 1201.970300589832,
+      "baseline_predicted_ms": 8521.438018297978,
+      "ridge_absolute_error_ms": 2993.1016994101683,
+      "plan": {
+        "Node Type": "Sort",
+        "Plan Rows": 6,
+        "Total Cost": 381870.92,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Plan Rows": 6,
+            "Total Cost": 381870.82,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Relation Name": "lineitem",
+                "Plan Rows": 5949242,
+                "Total Cost": 173647.19
+              }
+            ]
+          }
+        ]
+      },
+      "index_scan_loops": []
+    },
+    "sf2": {
+      "template_id": "tpch_q01",
+      "execution_time_ms": 8510.853,
+      "total_cost": 763448.93,
+      "ridge_predicted_ms": 1479.4098281510674,
+      "baseline_predicted_ms": 18575436.80788295,
+      "ridge_absolute_error_ms": 7031.443171848932,
+      "plan": {
+        "Node Type": "Sort",
+        "Plan Rows": 6,
+        "Total Cost": 763448.93,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Plan Rows": 6,
+            "Total Cost": 763448.83,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Relation Name": "lineitem",
+                "Plan Rows": 11895592,
+                "Total Cost": 347102.95
+              }
+            ]
+          }
+        ]
+      },
+      "index_scan_loops": []
+    }
+  }
+}
