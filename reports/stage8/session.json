@@ -1,0 +1,6 @@
+{
+  "same_docker_linux_boot": true,
+  "same_windows_boot": true,
+  "windows_boot_utc": "2026-12-13T11:57:44.5000000Z",
+  "frozen_inputs_match": true
+}

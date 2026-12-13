@@ -1,0 +1,1078 @@
+query_id,template_id,source,query_type,expected_complexity,sql_text,status,error,total_cost,startup_cost,plan_rows,plan_width,node_count,seq_scan_count,index_scan_count,sort_node_count,aggregate_node_count,hash_join_count,merge_join_count,nested_loop_count,window_agg_count,query_length,token_count,join_count,where_count,group_by_count,order_by_count,subquery_count,aggregate_func_count,window_func_count,execution_time_ms,exec_time_min_ms,exec_time_max_ms,exec_time_mean_ms,exec_time_std_ms,exec_time_cv,planning_time_ms,measured_runs,is_unstable,label
+v2_part_stock_extremes_14000_1024,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 15024 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,312.32,0.42,1412,68,2,0,1,0,1,0,0,0,0,172,31,0,1,1,0,0,3,0,0.901,0.864,1.28,0.9806000000000001,0.17159924242257016,0.1749941285157762,0.041,5,0,0
+tpch_s202_q09,tpch_q09,tpch_qgen,tpch_standard_q09,heavy,"select
+	nation,
+	o_year,
+	sum(amount) as sum_profit
+from
+	(
+		select
+			n_name as nation,
+			extract(year from o_orderdate) as o_year,
+			l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount
+		from
+			part,
+			supplier,
+			lineitem,
+			partsupp,
+			orders,
+			nation
+		where
+			s_suppkey = l_suppkey
+			and ps_suppkey = l_suppkey
+			and ps_partkey = l_partkey
+			and p_partkey = l_partkey
+			and o_orderkey = l_orderkey
+			and s_nationkey = n_nationkey
+			and p_name like '%salmon%'
+	) as profit
+group by
+	nation,
+	o_year
+order by
+	nation,
+	o_year desc;",ok,,32243.89,32243.05,24,72,14,2,4,1,1,0,0,5,0,508,92,0,1,1,1,1,1,0,2406.234,2363.573,2442.673,2403.148,31.238086977278183,0.012998819455679876,1.217,5,0,1
+tpch_s505_q09,tpch_q09,tpch_qgen,tpch_standard_q09,heavy,"select
+	nation,
+	o_year,
+	sum(amount) as sum_profit
+from
+	(
+		select
+			n_name as nation,
+			extract(year from o_orderdate) as o_year,
+			l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount
+		from
+			part,
+			supplier,
+			lineitem,
+			partsupp,
+			orders,
+			nation
+		where
+			s_suppkey = l_suppkey
+			and ps_suppkey = l_suppkey
+			and ps_partkey = l_partkey
+			and p_partkey = l_partkey
+			and o_orderkey = l_orderkey
+			and s_nationkey = n_nationkey
+			and p_name like '%antique%'
+	) as profit
+group by
+	nation,
+	o_year
+order by
+	nation,
+	o_year desc;",ok,,85438.17,85434.81,96,72,15,3,3,1,1,2,0,3,0,509,92,0,1,1,1,1,1,0,2409.181,2363.549,2421.104,2393.8095999999996,27.168462485021045,0.011349466760021788,1.266,5,0,1
+tpch_s404_q01,tpch_q01,tpch_qgen,tpch_standard_q01,heavy,"select
+	l_returnflag,
+	l_linestatus,
+	sum(l_quantity) as sum_qty,
+	sum(l_extendedprice) as sum_base_price,
+	sum(l_extendedprice * (1 - l_discount)) as sum_disc_price,
+	sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,
+	avg(l_quantity) as avg_qty,
+	avg(l_extendedprice) as avg_price,
+	avg(l_discount) as avg_disc,
+	count(*) as count_order
+from
+	lineitem
+where
+	l_shipdate <= date '1998-12-01' - INTERVAL '68 day'
+group by
+	l_returnflag,
+	l_linestatus
+order by
+	l_returnflag,
+	l_linestatus;",ok,,381870.92,381870.9,6,236,3,1,0,1,1,0,0,0,0,490,96,0,1,1,1,0,8,0,4195.072,4176.595,4218.473,4198.1032,18.92838868472422,0.0045087954685640455,0.115,5,0,1
+q0163,gen_window_function,generator,window_function,heavy,"SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1997-01-01';",ok,,91517.12,84178.06,366953,24,3,1,0,1,0,0,0,0,1,172,28,0,1,0,1,0,0,1,320.809,312.358,326.159,320.0744,5.101544354408768,0.015938620378289445,0.066,5,0,0
+tpch_s202_q21,tpch_q21,tpch_qgen,tpch_standard_q21,heavy,"select
+	s_name,
+	count(*) as numwait
+from
+	supplier,
+	lineitem l1,
+	orders,
+	nation
+where
+	s_suppkey = l1.l_suppkey
+	and o_orderkey = l1.l_orderkey
+	and o_orderstatus = 'F'
+	and l1.l_receiptdate > l1.l_commitdate
+	and exists (
+		select
+			*
+		from
+			lineitem l2
+		where
+			l2.l_orderkey = l1.l_orderkey
+			and l2.l_suppkey <> l1.l_suppkey
+	)
+	and not exists (
+		select
+			*
+		from
+			lineitem l3
+		where
+			l3.l_orderkey = l1.l_orderkey
+			and l3.l_suppkey <> l1.l_suppkey
+			and l3.l_receiptdate > l3.l_commitdate
+	)
+	and s_nationkey = n_nationkey
+	and n_name = 'CHINA'
+group by
+	s_name
+order by
+	numwait desc,
+	s_name
+LIMIT 100;",ok,,73778.28,73778.28,1,27,15,2,4,2,1,0,0,5,0,568,118,0,3,1,1,2,1,0,655.856,643.734,675.209,657.1998,14.086035840505286,0.02143341467922736,0.966,5,0,0
+tpch_s404_q19,tpch_q19,tpch_qgen,tpch_standard_q19,heavy,"select
+	sum(l_extendedprice* (1 - l_discount)) as revenue
+from
+	lineitem,
+	part
+where
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#14'
+		and p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
+		and l_quantity >= 9 and l_quantity <= 9 + 10
+		and p_size between 1 and 5
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#35'
+		and p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
+		and l_quantity >= 11 and l_quantity <= 11 + 10
+		and p_size between 1 and 10
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#55'
+		and p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
+		and l_quantity >= 22 and l_quantity <= 22 + 10
+		and p_size between 1 and 15
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	);",ok,,71795.42,71795.41,1,32,4,1,1,0,1,0,0,1,0,880,167,0,1,0,0,0,1,0,44.612,43.174,45.012,44.251400000000004,0.8629680179473628,0.019501485104366476,0.272,5,0,0
+tpch_s404_q16,tpch_q16,tpch_qgen,tpch_standard_q16,heavy,"select
+	p_brand,
+	p_type,
+	p_size,
+	count(distinct ps_suppkey) as supplier_cnt
+from
+	partsupp,
+	part
+where
+	p_partkey = ps_partkey
+	and p_brand <> 'Brand#11'
+	and p_type not like 'PROMO BURNISHED%'
+	and p_size in (1, 34, 24, 48, 46, 44, 45, 14)
+	and ps_suppkey not in (
+		select
+			s_suppkey
+		from
+			supplier
+		where
+			s_comment like '%Customer%Complaints%'
+	)
+group by
+	p_brand,
+	p_type,
+	p_size
+order by
+	supplier_cnt desc,
+	p_brand,
+	p_type,
+	p_size;",ok,,40389.48,40348.99,16195,42,8,2,1,2,1,1,0,0,0,419,79,0,2,1,1,1,1,0,412.198,409.319,472.068,431.5448,29.375047994854402,0.06806952139118441,0.243,5,0,0
+tpch_s505_q21,tpch_q21,tpch_qgen,tpch_standard_q21,heavy,"select
+	s_name,
+	count(*) as numwait
+from
+	supplier,
+	lineitem l1,
+	orders,
+	nation
+where
+	s_suppkey = l1.l_suppkey
+	and o_orderkey = l1.l_orderkey
+	and o_orderstatus = 'F'
+	and l1.l_receiptdate > l1.l_commitdate
+	and exists (
+		select
+			*
+		from
+			lineitem l2
+		where
+			l2.l_orderkey = l1.l_orderkey
+			and l2.l_suppkey <> l1.l_suppkey
+	)
+	and not exists (
+		select
+			*
+		from
+			lineitem l3
+		where
+			l3.l_orderkey = l1.l_orderkey
+			and l3.l_suppkey <> l1.l_suppkey
+			and l3.l_receiptdate > l3.l_commitdate
+	)
+	and s_nationkey = n_nationkey
+	and n_name = 'SAUDI ARABIA'
+group by
+	s_name
+order by
+	numwait desc,
+	s_name
+LIMIT 100;",ok,,73778.28,73778.28,1,27,15,2,4,2,1,0,0,5,0,575,118,0,3,1,1,2,1,0,657.605,645.977,691.553,661.0512,17.805413648663155,0.02693499935960052,0.844,5,0,0
+v2_inventory_by_brand_110000_2048,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 112048 GROUP BY p_brand;",ok,,13711.64,13711.33,25,41,4,0,2,0,1,0,0,1,0,164,27,1,1,1,0,0,1,0,5.127,4.866,5.719,5.195,0.32913447099931686,0.06335600981700036,0.126,5,0,0
+q0159,gen_window_function,generator,window_function,heavy,"SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1993-01-01';",ok,,200845.03,2.32,1274334,24,3,0,1,0,0,0,0,0,1,172,28,0,1,0,1,0,0,1,1780.365,1742.073,1844.665,1786.85,36.991169108315525,0.020701888299698087,0.056,5,0,1
+tpch_s202_q01,tpch_q01,tpch_qgen,tpch_standard_q01,heavy,"select
+	l_returnflag,
+	l_linestatus,
+	sum(l_quantity) as sum_qty,
+	sum(l_extendedprice) as sum_base_price,
+	sum(l_extendedprice * (1 - l_discount)) as sum_disc_price,
+	sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,
+	avg(l_quantity) as avg_qty,
+	avg(l_extendedprice) as avg_price,
+	avg(l_discount) as avg_disc,
+	count(*) as count_order
+from
+	lineitem
+where
+	l_shipdate <= date '1998-12-01' - INTERVAL '94 day'
+group by
+	l_returnflag,
+	l_linestatus
+order by
+	l_returnflag,
+	l_linestatus;",ok,,380495.03,380495.02,6,236,3,1,0,1,1,0,0,0,0,490,96,0,1,1,1,0,8,0,4161.873,4129.865,4209.626,4163.1032,33.90066101420465,0.008143122902695435,0.116,5,0,1
+v2_inventory_by_brand_14000_1024,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 15024 GROUP BY p_brand;",ok,,8101.69,8101.38,25,41,4,0,2,0,1,0,0,1,0,162,27,1,1,1,0,0,1,0,2.485,2.303,2.818,2.5347999999999997,0.19420659103130367,0.0766161397472399,0.124,5,0,0
+v2_inventory_by_brand_14000_512,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 14512 GROUP BY p_brand;",ok,,4373.08,4372.77,25,41,4,0,2,0,1,0,0,1,0,162,27,1,1,1,0,0,1,0,1.287,1.174,1.423,1.2844,0.09766166085010025,0.07603679605270963,0.093,5,0,0
+v2_part_stock_extremes_14000_4096,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 18096 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,1236.48,0.42,5574,68,2,0,1,0,1,0,0,0,0,172,31,0,1,1,0,0,3,0,3.686,3.576,3.873,3.6856,0.11892560699866124,0.03226763810469428,0.048,5,0,0
+tpch_s505_q16,tpch_q16,tpch_qgen,tpch_standard_q16,heavy,"select
+	p_brand,
+	p_type,
+	p_size,
+	count(distinct ps_suppkey) as supplier_cnt
+from
+	partsupp,
+	part
+where
+	p_partkey = ps_partkey
+	and p_brand <> 'Brand#55'
+	and p_type not like 'LARGE POLISHED%'
+	and p_size in (38, 42, 2, 24, 45, 20, 11, 27)
+	and ps_suppkey not in (
+		select
+			s_suppkey
+		from
+			supplier
+		where
+			s_comment like '%Customer%Complaints%'
+	)
+group by
+	p_brand,
+	p_type,
+	p_size
+order by
+	supplier_cnt desc,
+	p_brand,
+	p_type,
+	p_size;",ok,,40263.39,40223.22,16070,42,8,2,1,2,1,1,0,0,0,418,79,0,2,1,1,1,1,0,406.539,405.86,421.398,409.4564,6.711878373451071,0.016392168674005517,0.235,5,0,0
+tpch_s101_q15,tpch_q15,tpch_qgen,tpch_standard_q15,heavy,"with revenue0 (supplier_no, total_revenue) as (
+select
+		l_suppkey,
+		sum(l_extendedprice * (1 - l_discount))
+	from
+		lineitem
+	where
+		l_shipdate >= date '1995-05-01'
+		and l_shipdate < date '1995-05-01' + INTERVAL '3 month'
+	group by
+		l_suppkey
+)
+select
+	s_suppkey,
+	s_name,
+	s_address,
+	s_phone,
+	total_revenue
+from
+	supplier,
+	revenue0
+where
+	s_suppkey = supplier_no
+	and total_revenue = (
+		select
+			max(total_revenue)
+		from
+			revenue0
+	)
+order by
+	s_suppkey;",ok,,191784.83,191784.7,50,96,8,1,1,1,2,0,0,1,0,427,72,0,2,1,1,2,2,0,545.44,535.751,553.535,545.2134,6.729554465193079,0.012342973348037812,0.158,5,0,0
+tpch_s404_q07,tpch_q07,tpch_qgen,tpch_standard_q07,heavy,"select
+	supp_nation,
+	cust_nation,
+	l_year,
+	sum(volume) as revenue
+from
+	(
+		select
+			n1.n_name as supp_nation,
+			n2.n_name as cust_nation,
+			extract(year from l_shipdate) as l_year,
+			l_extendedprice * (1 - l_discount) as volume
+		from
+			supplier,
+			lineitem,
+			orders,
+			customer,
+			nation n1,
+			nation n2
+		where
+			s_suppkey = l_suppkey
+			and o_orderkey = l_orderkey
+			and c_custkey = o_custkey
+			and s_nationkey = n1.n_nationkey
+			and c_nationkey = n2.n_nationkey
+			and (
+				(n1.n_name = 'FRANCE' and n2.n_name = 'IRAN')
+				or (n1.n_name = 'IRAN' and n2.n_name = 'FRANCE')
+			)
+			and l_shipdate between date '1995-01-01' and date '1996-12-31'
+	) as shipping
+group by
+	supp_nation,
+	cust_nation,
+	l_year
+order by
+	supp_nation,
+	cust_nation,
+	l_year;",ok,,74835.53,74638.45,6064,80,16,2,4,1,1,2,0,3,0,687,137,0,1,1,1,1,1,0,582.734,564.038,671.181,597.1102000000001,42.81759288773717,0.07170802456186004,0.612,5,0,0
+tpch_s101_q21,tpch_q21,tpch_qgen,tpch_standard_q21,heavy,"select
+	s_name,
+	count(*) as numwait
+from
+	supplier,
+	lineitem l1,
+	orders,
+	nation
+where
+	s_suppkey = l1.l_suppkey
+	and o_orderkey = l1.l_orderkey
+	and o_orderstatus = 'F'
+	and l1.l_receiptdate > l1.l_commitdate
+	and exists (
+		select
+			*
+		from
+			lineitem l2
+		where
+			l2.l_orderkey = l1.l_orderkey
+			and l2.l_suppkey <> l1.l_suppkey
+	)
+	and not exists (
+		select
+			*
+		from
+			lineitem l3
+		where
+			l3.l_orderkey = l1.l_orderkey
+			and l3.l_suppkey <> l1.l_suppkey
+			and l3.l_receiptdate > l3.l_commitdate
+	)
+	and s_nationkey = n_nationkey
+	and n_name = 'INDONESIA'
+group by
+	s_name
+order by
+	numwait desc,
+	s_name
+LIMIT 100;",ok,,73778.28,73778.28,1,27,15,2,4,2,1,0,0,5,0,572,118,0,3,1,1,2,1,0,646.109,631.247,659.514,645.5989999999999,13.144571179768487,0.02036027190216913,0.954,5,0,0
+tpch_s505_q19,tpch_q19,tpch_qgen,tpch_standard_q19,heavy,"select
+	sum(l_extendedprice* (1 - l_discount)) as revenue
+from
+	lineitem,
+	part
+where
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#45'
+		and p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
+		and l_quantity >= 1 and l_quantity <= 1 + 10
+		and p_size between 1 and 5
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#53'
+		and p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
+		and l_quantity >= 14 and l_quantity <= 14 + 10
+		and p_size between 1 and 10
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#52'
+		and p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
+		and l_quantity >= 22 and l_quantity <= 22 + 10
+		and p_size between 1 and 15
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	);",ok,,72366.42,72366.41,1,32,4,1,1,0,1,0,0,1,0,880,167,0,1,0,0,0,1,0,45.816,45.072,46.197,45.668600000000005,0.48316694837292046,0.010579850233484723,0.294,5,0,0
+v2_inventory_by_brand_110000_8192,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 118192 GROUP BY p_brand;",ok,,28500.2,28499.88,25,41,5,1,1,0,1,1,0,0,0,164,27,1,1,1,0,0,1,0,93.58,91.84,106.387,96.5852,6.047945824823498,0.06261772843896889,0.172,5,0,0
+q0158,gen_window_function,generator,window_function,heavy,"SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1992-01-01';",ok,,213781.57,2.4,1499852,24,3,0,1,0,0,0,0,0,1,172,28,0,1,0,1,0,0,1,1844.435,1808.047,1956.264,1864.5475999999999,55.89612804389938,0.02997838620151043,0.057,5,0,1
+v2_part_stock_extremes_110000_4096,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 114096 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,1186.69,0.42,5355,68,2,0,1,0,1,0,0,0,0,174,31,0,1,1,0,0,3,0,3.552,3.42,3.896,3.627,0.19004210059878837,0.05239649864868717,0.05,5,0,0
+v2_part_stock_extremes_14000_16384,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 30384 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,4680.25,0.42,19786,68,2,0,1,0,1,0,0,0,0,172,31,0,1,1,0,0,3,0,15.076,14.872,15.257,15.063999999999998,0.16462229496638675,0.010928192708867948,0.074,5,0,0
+q0160,gen_window_function,generator,window_function,heavy,"SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1994-01-01';",ok,,188217.76,2.26,1049175,24,3,0,1,0,0,0,0,0,1,172,28,0,1,0,1,0,0,1,1542.176,1503.961,1618.871,1544.2130000000002,45.10166828954337,0.029206895868344174,0.063,5,0,1
+v2_inventory_by_brand_110000_256,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 110256 GROUP BY p_brand;",ok,,2178.97,2178.66,25,41,4,0,2,0,1,0,0,1,0,164,27,1,1,1,0,0,1,0,0.621,0.603,0.667,0.629,0.025149552679918606,0.03998339058810589,0.08,5,0,0
+v2_inventory_by_brand_110000_4096,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 114096 GROUP BY p_brand;",ok,,22073.41,22073.1,25,41,4,0,2,0,1,0,0,1,0,164,27,1,1,1,0,0,1,0,10.469,9.761,10.712,10.368599999999999,0.39815235777275026,0.03839981846852519,0.139,5,0,0
+tpch_s303_q01,tpch_q01,tpch_qgen,tpch_standard_q01,heavy,"select
+	l_returnflag,
+	l_linestatus,
+	sum(l_quantity) as sum_qty,
+	sum(l_extendedprice) as sum_base_price,
+	sum(l_extendedprice * (1 - l_discount)) as sum_disc_price,
+	sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,
+	avg(l_quantity) as avg_qty,
+	avg(l_extendedprice) as avg_price,
+	avg(l_discount) as avg_disc,
+	count(*) as count_order
+from
+	lineitem
+where
+	l_shipdate <= date '1998-12-01' - INTERVAL '112 day'
+group by
+	l_returnflag,
+	l_linestatus
+order by
+	l_returnflag,
+	l_linestatus;",ok,,379233.04,379233.02,6,236,3,1,0,1,1,0,0,0,0,491,96,0,1,1,1,0,8,0,4174.29,4158.846,4393.354,4257.5266,121.64766481852443,0.02857237928202831,0.113,5,0,1
+tpch_s101_q01,tpch_q01,tpch_qgen,tpch_standard_q01,heavy,"select
+	l_returnflag,
+	l_linestatus,
+	sum(l_quantity) as sum_qty,
+	sum(l_extendedprice) as sum_base_price,
+	sum(l_extendedprice * (1 - l_discount)) as sum_disc_price,
+	sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,
+	avg(l_quantity) as avg_qty,
+	avg(l_extendedprice) as avg_price,
+	avg(l_discount) as avg_disc,
+	count(*) as count_order
+from
+	lineitem
+where
+	l_shipdate <= date '1998-12-01' - INTERVAL '77 day'
+group by
+	l_returnflag,
+	l_linestatus
+order by
+	l_returnflag,
+	l_linestatus;",ok,,381626.58,381626.57,6,236,3,1,0,1,1,0,0,0,0,490,96,0,1,1,1,0,8,0,4234.355,4192.617,4346.924,4253.5138,58.16305026990927,0.013674118153774246,0.11,5,0,1
+tpch_s202_q19,tpch_q19,tpch_qgen,tpch_standard_q19,heavy,"select
+	sum(l_extendedprice* (1 - l_discount)) as revenue
+from
+	lineitem,
+	part
+where
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#32'
+		and p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
+		and l_quantity >= 5 and l_quantity <= 5 + 10
+		and p_size between 1 and 5
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#45'
+		and p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
+		and l_quantity >= 16 and l_quantity <= 16 + 10
+		and p_size between 1 and 10
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#55'
+		and p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
+		and l_quantity >= 21 and l_quantity <= 21 + 10
+		and p_size between 1 and 15
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	);",ok,,71228.43,71228.42,1,32,4,1,1,0,1,0,0,1,0,880,167,0,1,0,0,0,1,0,43.039,42.657,43.448,43.0426,0.3500689931999128,0.008133081951367083,0.25,5,0,0
+tpch_s303_q21,tpch_q21,tpch_qgen,tpch_standard_q21,heavy,"select
+	s_name,
+	count(*) as numwait
+from
+	supplier,
+	lineitem l1,
+	orders,
+	nation
+where
+	s_suppkey = l1.l_suppkey
+	and o_orderkey = l1.l_orderkey
+	and o_orderstatus = 'F'
+	and l1.l_receiptdate > l1.l_commitdate
+	and exists (
+		select
+			*
+		from
+			lineitem l2
+		where
+			l2.l_orderkey = l1.l_orderkey
+			and l2.l_suppkey <> l1.l_suppkey
+	)
+	and not exists (
+		select
+			*
+		from
+			lineitem l3
+		where
+			l3.l_orderkey = l1.l_orderkey
+			and l3.l_suppkey <> l1.l_suppkey
+			and l3.l_receiptdate > l3.l_commitdate
+	)
+	and s_nationkey = n_nationkey
+	and n_name = 'BRAZIL'
+group by
+	s_name
+order by
+	numwait desc,
+	s_name
+LIMIT 100;",ok,,73778.28,73778.28,1,27,15,2,4,2,1,0,0,5,0,569,118,0,3,1,1,2,1,0,649.923,638.116,761.051,670.237,51.472394946223375,0.07679730445532458,0.847,5,0,0
+tpch_s303_q07,tpch_q07,tpch_qgen,tpch_standard_q07,heavy,"select
+	supp_nation,
+	cust_nation,
+	l_year,
+	sum(volume) as revenue
+from
+	(
+		select
+			n1.n_name as supp_nation,
+			n2.n_name as cust_nation,
+			extract(year from l_shipdate) as l_year,
+			l_extendedprice * (1 - l_discount) as volume
+		from
+			supplier,
+			lineitem,
+			orders,
+			customer,
+			nation n1,
+			nation n2
+		where
+			s_suppkey = l_suppkey
+			and o_orderkey = l_orderkey
+			and c_custkey = o_custkey
+			and s_nationkey = n1.n_nationkey
+			and c_nationkey = n2.n_nationkey
+			and (
+				(n1.n_name = 'PERU' and n2.n_name = 'SAUDI ARABIA')
+				or (n1.n_name = 'SAUDI ARABIA' and n2.n_name = 'PERU')
+			)
+			and l_shipdate between date '1995-01-01' and date '1996-12-31'
+	) as shipping
+group by
+	supp_nation,
+	cust_nation,
+	l_year
+order by
+	supp_nation,
+	cust_nation,
+	l_year;",ok,,74835.53,74638.45,6064,80,16,2,4,1,1,2,0,3,0,699,137,0,1,1,1,1,1,0,605.024,589.431,648.231,616.9112,28.906755753629604,0.04685723934600248,0.608,5,0,0
+q0161,gen_window_function,generator,window_function,heavy,"SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1995-01-01';",ok,,156423.97,139817.43,830327,24,3,1,0,1,0,0,0,0,1,172,28,0,1,0,1,0,0,1,641.59,638.78,678.663,648.6442,16.94236746148543,0.026119662307140693,0.058,5,0,0
+v2_inventory_by_brand_14000_256,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 14256 GROUP BY p_brand;",ok,,2292.95,2292.64,25,41,4,0,2,0,1,0,0,1,0,162,27,1,1,1,0,0,1,0,0.623,0.613,0.723,0.6432,0.04555436312802539,0.07082456953984047,0.086,5,0,0
+v2_part_stock_extremes_14000_8192,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 22192 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,2317.8,0.42,10273,68,2,0,1,0,1,0,0,0,0,172,31,0,1,1,0,0,3,0,7.749,7.434,7.897,7.713800000000001,0.1799963888526656,0.02333433442047572,0.063,5,0,0
+v2_part_stock_extremes_110000_1024,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 111024 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,326.02,0.42,1477,68,2,0,1,0,1,0,0,0,0,174,31,0,1,1,0,0,3,0,0.872,0.863,3.321,1.3878,1.0824780367286906,0.7799957030758687,0.036,5,1,0
+v2_inventory_by_brand_14000_4096,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 18096 GROUP BY p_brand;",ok,,23132.24,23131.92,25,41,4,0,2,0,1,0,0,1,0,162,27,1,1,1,0,0,1,0,10.614,10.405,11.126,10.6884,0.3102229843193441,0.029024267834226274,0.131,5,0,0
+tpch_s202_q07,tpch_q07,tpch_qgen,tpch_standard_q07,heavy,"select
+	supp_nation,
+	cust_nation,
+	l_year,
+	sum(volume) as revenue
+from
+	(
+		select
+			n1.n_name as supp_nation,
+			n2.n_name as cust_nation,
+			extract(year from l_shipdate) as l_year,
+			l_extendedprice * (1 - l_discount) as volume
+		from
+			supplier,
+			lineitem,
+			orders,
+			customer,
+			nation n1,
+			nation n2
+		where
+			s_suppkey = l_suppkey
+			and o_orderkey = l_orderkey
+			and c_custkey = o_custkey
+			and s_nationkey = n1.n_nationkey
+			and c_nationkey = n2.n_nationkey
+			and (
+				(n1.n_name = 'CANADA' and n2.n_name = 'ETHIOPIA')
+				or (n1.n_name = 'ETHIOPIA' and n2.n_name = 'CANADA')
+			)
+			and l_shipdate between date '1995-01-01' and date '1996-12-31'
+	) as shipping
+group by
+	supp_nation,
+	cust_nation,
+	l_year
+order by
+	supp_nation,
+	cust_nation,
+	l_year;",ok,,74835.53,74638.45,6064,80,16,2,4,1,1,2,0,3,0,695,137,0,1,1,1,1,1,0,561.823,560.107,591.727,571.2706000000001,14.546099693732335,0.025462713631214932,0.628,5,0,0
+tpch_s303_q16,tpch_q16,tpch_qgen,tpch_standard_q16,heavy,"select
+	p_brand,
+	p_type,
+	p_size,
+	count(distinct ps_suppkey) as supplier_cnt
+from
+	partsupp,
+	part
+where
+	p_partkey = ps_partkey
+	and p_brand <> 'Brand#22'
+	and p_type not like 'SMALL ANODIZED%'
+	and p_size in (13, 26, 7, 25, 47, 23, 36, 45)
+	and ps_suppkey not in (
+		select
+			s_suppkey
+		from
+			supplier
+		where
+			s_comment like '%Customer%Complaints%'
+	)
+group by
+	p_brand,
+	p_type,
+	p_size
+order by
+	supplier_cnt desc,
+	p_brand,
+	p_type,
+	p_size;",ok,,40214.67,40174.62,16021,42,8,2,1,2,1,1,0,0,0,418,79,0,2,1,1,1,1,0,410.487,400.336,419.553,411.33420000000007,7.257434994541797,0.017643645956358107,0.235,5,0,0
+tpch_s404_q09,tpch_q09,tpch_qgen,tpch_standard_q09,heavy,"select
+	nation,
+	o_year,
+	sum(amount) as sum_profit
+from
+	(
+		select
+			n_name as nation,
+			extract(year from o_orderdate) as o_year,
+			l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount
+		from
+			part,
+			supplier,
+			lineitem,
+			partsupp,
+			orders,
+			nation
+		where
+			s_suppkey = l_suppkey
+			and ps_suppkey = l_suppkey
+			and ps_partkey = l_partkey
+			and p_partkey = l_partkey
+			and o_orderkey = l_orderkey
+			and s_nationkey = n_nationkey
+			and p_name like '%navy%'
+	) as profit
+group by
+	nation,
+	o_year
+order by
+	nation,
+	o_year desc;",ok,,72554.48,72551.96,72,72,15,3,3,1,1,2,0,3,0,506,92,0,1,1,1,1,1,0,2391.979,2354.993,2415.479,2386.221,26.14185258354889,0.010955335898707156,1.213,5,0,1
+tpch_s303_q09,tpch_q09,tpch_qgen,tpch_standard_q09,heavy,"select
+	nation,
+	o_year,
+	sum(amount) as sum_profit
+from
+	(
+		select
+			n_name as nation,
+			extract(year from o_orderdate) as o_year,
+			l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount
+		from
+			part,
+			supplier,
+			lineitem,
+			partsupp,
+			orders,
+			nation
+		where
+			s_suppkey = l_suppkey
+			and ps_suppkey = l_suppkey
+			and ps_partkey = l_partkey
+			and p_partkey = l_partkey
+			and o_orderkey = l_orderkey
+			and s_nationkey = n_nationkey
+			and p_name like '%cream%'
+	) as profit
+group by
+	nation,
+	o_year
+order by
+	nation,
+	o_year desc;",ok,,98321.91,98317.71,120,72,15,3,3,1,1,2,0,3,0,507,92,0,1,1,1,1,1,0,2358.648,2348.747,2407.009,2373.181,29.077957949278364,0.01225273502074994,1.278,5,0,1
+tpch_s505_q01,tpch_q01,tpch_qgen,tpch_standard_q01,heavy,"select
+	l_returnflag,
+	l_linestatus,
+	sum(l_quantity) as sum_qty,
+	sum(l_extendedprice) as sum_base_price,
+	sum(l_extendedprice * (1 - l_discount)) as sum_disc_price,
+	sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) as sum_charge,
+	avg(l_quantity) as avg_qty,
+	avg(l_extendedprice) as avg_price,
+	avg(l_discount) as avg_disc,
+	count(*) as count_order
+from
+	lineitem
+where
+	l_shipdate <= date '1998-12-01' - INTERVAL '86 day'
+group by
+	l_returnflag,
+	l_linestatus
+order by
+	l_returnflag,
+	l_linestatus;",ok,,381027.52,381027.51,6,236,3,1,0,1,1,0,0,0,0,490,96,0,1,1,1,0,8,0,4311.475,4215.9,4337.929,4297.4678,50.17515385825959,0.01167551595343183,0.129,5,0,1
+v2_inventory_by_brand_14000_2048,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 16048 GROUP BY p_brand;",ok,,14430.3,14429.99,25,41,4,0,2,0,1,0,0,1,0,162,27,1,1,1,0,0,1,0,5.472,5.149,5.647,5.4444,0.19126761356800592,0.03513107294982109,0.14,5,0,0
+tpch_s404_q21,tpch_q21,tpch_qgen,tpch_standard_q21,heavy,"select
+	s_name,
+	count(*) as numwait
+from
+	supplier,
+	lineitem l1,
+	orders,
+	nation
+where
+	s_suppkey = l1.l_suppkey
+	and o_orderkey = l1.l_orderkey
+	and o_orderstatus = 'F'
+	and l1.l_receiptdate > l1.l_commitdate
+	and exists (
+		select
+			*
+		from
+			lineitem l2
+		where
+			l2.l_orderkey = l1.l_orderkey
+			and l2.l_suppkey <> l1.l_suppkey
+	)
+	and not exists (
+		select
+			*
+		from
+			lineitem l3
+		where
+			l3.l_orderkey = l1.l_orderkey
+			and l3.l_suppkey <> l1.l_suppkey
+			and l3.l_receiptdate > l3.l_commitdate
+	)
+	and s_nationkey = n_nationkey
+	and n_name = 'IRAQ'
+group by
+	s_name
+order by
+	numwait desc,
+	s_name
+LIMIT 100;",ok,,73778.28,73778.28,1,27,15,2,4,2,1,0,0,5,0,567,118,0,3,1,1,2,1,0,739.625,720.541,761.095,739.552,15.972386139835205,0.02159738076542989,0.875,5,0,0
+tpch_s505_q07,tpch_q07,tpch_qgen,tpch_standard_q07,heavy,"select
+	supp_nation,
+	cust_nation,
+	l_year,
+	sum(volume) as revenue
+from
+	(
+		select
+			n1.n_name as supp_nation,
+			n2.n_name as cust_nation,
+			extract(year from l_shipdate) as l_year,
+			l_extendedprice * (1 - l_discount) as volume
+		from
+			supplier,
+			lineitem,
+			orders,
+			customer,
+			nation n1,
+			nation n2
+		where
+			s_suppkey = l_suppkey
+			and o_orderkey = l_orderkey
+			and c_custkey = o_custkey
+			and s_nationkey = n1.n_nationkey
+			and c_nationkey = n2.n_nationkey
+			and (
+				(n1.n_name = 'SAUDI ARABIA' and n2.n_name = 'ARGENTINA')
+				or (n1.n_name = 'ARGENTINA' and n2.n_name = 'SAUDI ARABIA')
+			)
+			and l_shipdate between date '1995-01-01' and date '1996-12-31'
+	) as shipping
+group by
+	supp_nation,
+	cust_nation,
+	l_year
+order by
+	supp_nation,
+	cust_nation,
+	l_year;",ok,,74835.53,74638.45,6064,80,16,2,4,1,1,2,0,3,0,709,137,0,1,1,1,1,1,0,652.902,644.189,696.258,659.8588,20.895360841583976,0.031666412331826106,0.741,5,0,0
+v2_part_stock_extremes_14000_2048,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 16048 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,615.04,0.42,2800,68,2,0,1,0,1,0,0,0,0,172,31,0,1,1,0,0,3,0,1.885,1.799,1.948,1.8674,0.06070667179149258,0.03250866005756269,0.051,5,0,0
+v2_inventory_by_brand_14000_8192,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 14000 AND p_partkey < 22192 GROUP BY p_brand;",ok,,28514.2,28513.88,25,41,5,1,1,0,1,1,0,0,0,162,27,1,1,1,0,0,1,0,91.901,90.993,98.634,93.26759999999999,3.123766364502955,0.03349251363284737,0.157,5,0,0
+tpch_s202_q15,tpch_q15,tpch_qgen,tpch_standard_q15,heavy,"with revenue0 (supplier_no, total_revenue) as (
+select
+		l_suppkey,
+		sum(l_extendedprice * (1 - l_discount))
+	from
+		lineitem
+	where
+		l_shipdate >= date '1997-10-01'
+		and l_shipdate < date '1997-10-01' + INTERVAL '3 month'
+	group by
+		l_suppkey
+)
+select
+	s_suppkey,
+	s_name,
+	s_address,
+	s_phone,
+	total_revenue
+from
+	supplier,
+	revenue0
+where
+	s_suppkey = supplier_no
+	and total_revenue = (
+		select
+			max(total_revenue)
+		from
+			revenue0
+	)
+order by
+	s_suppkey;",ok,,191784.96,191784.83,50,96,8,1,1,1,2,0,0,1,0,427,72,0,2,1,1,2,2,0,562.86,556.893,595.551,570.458,15.91854208148473,0.02790484502186792,0.16,5,0,0
+v2_inventory_by_brand_110000_512,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 110512 GROUP BY p_brand;",ok,,4158.11,4157.8,25,41,4,0,2,0,1,0,0,1,0,164,27,1,1,1,0,0,1,0,1.314,1.221,1.821,1.3842,0.24849688126815592,0.17952382695286512,0.125,5,0,0
+tpch_s202_q16,tpch_q16,tpch_qgen,tpch_standard_q16,heavy,"select
+	p_brand,
+	p_type,
+	p_size,
+	count(distinct ps_suppkey) as supplier_cnt
+from
+	partsupp,
+	part
+where
+	p_partkey = ps_partkey
+	and p_brand <> 'Brand#33'
+	and p_type not like 'MEDIUM POLISHED%'
+	and p_size in (26, 18, 37, 49, 48, 47, 1, 32)
+	and ps_suppkey not in (
+		select
+			s_suppkey
+		from
+			supplier
+		where
+			s_comment like '%Customer%Complaints%'
+	)
+group by
+	p_brand,
+	p_type,
+	p_size
+order by
+	supplier_cnt desc,
+	p_brand,
+	p_type,
+	p_size;",ok,,40175.41,40135.46,15981,42,8,2,1,2,1,1,0,0,0,419,79,0,2,1,1,1,1,0,427.633,415.371,428.995,424.46579999999994,5.899796750736423,0.013899345367133048,0.232,5,0,0
+q0162,gen_window_function,generator,window_function,heavy,"SELECT o_custkey, o_orderkey, o_totalprice, RANK() OVER (PARTITION BY o_custkey ORDER BY o_totalprice DESC) AS price_rank FROM orders WHERE o_orderdate >= DATE '1996-01-01';",ok,,124102.69,112063.91,601939,24,3,1,0,1,0,0,0,0,1,172,28,0,1,0,1,0,0,1,495.721,490.606,538.423,503.3532,20.01369250538241,0.039760733626770246,0.072,5,0,0
+v2_part_stock_extremes_110000_8192,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 118192 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,2350.32,0.42,10404,68,2,0,1,0,1,0,0,0,0,174,31,0,1,1,0,0,3,0,7.937,7.496,8.479,7.949800000000001,0.3778011381666282,0.047523351300237514,0.068,5,0,0
+tpch_s101_q19,tpch_q19,tpch_qgen,tpch_standard_q19,heavy,"select
+	sum(l_extendedprice* (1 - l_discount)) as revenue
+from
+	lineitem,
+	part
+where
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#41'
+		and p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
+		and l_quantity >= 3 and l_quantity <= 3 + 10
+		and p_size between 1 and 5
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#23'
+		and p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
+		and l_quantity >= 13 and l_quantity <= 13 + 10
+		and p_size between 1 and 10
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#53'
+		and p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
+		and l_quantity >= 20 and l_quantity <= 20 + 10
+		and p_size between 1 and 15
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	);",ok,,72707.42,72707.41,1,32,4,1,1,0,1,0,0,1,0,880,167,0,1,0,0,0,1,0,44.954,43.743,46.73,45.0948,1.0876096266583872,0.02411829360942697,0.312,5,0,0
+v2_part_stock_extremes_110000_512,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 110512 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,167.55,0.42,742,68,2,0,1,0,1,0,0,0,0,174,31,0,1,1,0,0,3,0,0.473,0.436,0.63,0.49539999999999995,0.0795945978066351,0.16066733509615483,0.036,5,0,0
+v2_inventory_by_brand_110000_1024,v2_inventory_by_brand,generator,inventory_by_brand,,"SELECT p_brand, sum(ps_availqty * ps_supplycost) FROM part JOIN partsupp ON ps_partkey = p_partkey WHERE p_partkey >= 110000 AND p_partkey < 111024 GROUP BY p_brand;",ok,,7720.78,7720.47,25,41,4,0,2,0,1,0,0,1,0,164,27,1,1,1,0,0,1,0,2.545,2.376,2.768,2.5427999999999997,0.14372091010009638,0.056520729156872895,0.112,5,0,0
+tpch_s101_q09,tpch_q09,tpch_qgen,tpch_standard_q09,heavy,"select
+	nation,
+	o_year,
+	sum(amount) as sum_profit
+from
+	(
+		select
+			n_name as nation,
+			extract(year from o_orderdate) as o_year,
+			l_extendedprice * (1 - l_discount) - ps_supplycost * l_quantity as amount
+		from
+			part,
+			supplier,
+			lineitem,
+			partsupp,
+			orders,
+			nation
+		where
+			s_suppkey = l_suppkey
+			and ps_suppkey = l_suppkey
+			and ps_partkey = l_partkey
+			and p_partkey = l_partkey
+			and o_orderkey = l_orderkey
+			and s_nationkey = n_nationkey
+			and p_name like '%indian%'
+	) as profit
+group by
+	nation,
+	o_year
+order by
+	nation,
+	o_year desc;",ok,,85438.17,85434.81,96,72,15,3,3,1,1,2,0,3,0,508,92,0,1,1,1,1,1,0,2480.553,2445.097,2650.48,2507.16,83.4735486816033,0.03329406526970888,1.267,5,0,1
+tpch_s101_q16,tpch_q16,tpch_qgen,tpch_standard_q16,heavy,"select
+	p_brand,
+	p_type,
+	p_size,
+	count(distinct ps_suppkey) as supplier_cnt
+from
+	partsupp,
+	part
+where
+	p_partkey = ps_partkey
+	and p_brand <> 'Brand#44'
+	and p_type not like 'ECONOMY BURNISHED%'
+	and p_size in (38, 10, 20, 26, 49, 4, 16, 3)
+	and ps_suppkey not in (
+		select
+			s_suppkey
+		from
+			supplier
+		where
+			s_comment like '%Customer%Complaints%'
+	)
+group by
+	p_brand,
+	p_type,
+	p_size
+order by
+	supplier_cnt desc,
+	p_brand,
+	p_type,
+	p_size;",ok,,40177.06,40137.1,15983,42,8,2,1,2,1,1,0,0,0,420,79,0,2,1,1,1,1,0,430.266,418.518,457.06,435.4814,17.68694857232305,0.04061470495025287,0.244,5,0,0
+v2_part_stock_extremes_110000_2048,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 112048 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,618.07,0.42,2815,68,2,0,1,0,1,0,0,0,0,174,31,0,1,1,0,0,3,0,1.777,1.747,1.841,1.786,0.037054014627297766,0.020746928682697518,0.036,5,0,0
+tpch_s101_q07,tpch_q07,tpch_qgen,tpch_standard_q07,heavy,"select
+	supp_nation,
+	cust_nation,
+	l_year,
+	sum(volume) as revenue
+from
+	(
+		select
+			n1.n_name as supp_nation,
+			n2.n_name as cust_nation,
+			extract(year from l_shipdate) as l_year,
+			l_extendedprice * (1 - l_discount) as volume
+		from
+			supplier,
+			lineitem,
+			orders,
+			customer,
+			nation n1,
+			nation n2
+		where
+			s_suppkey = l_suppkey
+			and o_orderkey = l_orderkey
+			and c_custkey = o_custkey
+			and s_nationkey = n1.n_nationkey
+			and c_nationkey = n2.n_nationkey
+			and (
+				(n1.n_name = 'KENYA' and n2.n_name = 'MOROCCO')
+				or (n1.n_name = 'MOROCCO' and n2.n_name = 'KENYA')
+			)
+			and l_shipdate between date '1995-01-01' and date '1996-12-31'
+	) as shipping
+group by
+	supp_nation,
+	cust_nation,
+	l_year
+order by
+	supp_nation,
+	cust_nation,
+	l_year;",ok,,74835.53,74638.45,6064,80,16,2,4,1,1,2,0,3,0,691,137,0,1,1,1,1,1,0,586.329,575.845,654.35,602.0574,32.53862508312237,0.05404571903463418,0.617,5,0,0
+v2_part_stock_extremes_110000_16384,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 110000 AND ps_partkey < 126384 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,4498.66,0.42,19094,68,2,0,1,0,1,0,0,0,0,174,31,0,1,1,0,0,3,0,15.992,15.641,19.007,17.0922,1.6972052615991973,0.0992970630813586,0.073,5,0,0
+tpch_s303_q19,tpch_q19,tpch_qgen,tpch_standard_q19,heavy,"select
+	sum(l_extendedprice* (1 - l_discount)) as revenue
+from
+	lineitem,
+	part
+where
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#23'
+		and p_container in ('SM CASE', 'SM BOX', 'SM PACK', 'SM PKG')
+		and l_quantity >= 7 and l_quantity <= 7 + 10
+		and p_size between 1 and 5
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#13'
+		and p_container in ('MED BAG', 'MED BOX', 'MED PKG', 'MED PACK')
+		and l_quantity >= 19 and l_quantity <= 19 + 10
+		and p_size between 1 and 10
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	)
+	or
+	(
+		p_partkey = l_partkey
+		and p_brand = 'Brand#52'
+		and p_container in ('LG CASE', 'LG BOX', 'LG PACK', 'LG PKG')
+		and l_quantity >= 21 and l_quantity <= 21 + 10
+		and p_size between 1 and 15
+		and l_shipmode in ('AIR', 'AIR REG')
+		and l_shipinstruct = 'DELIVER IN PERSON'
+	);",ok,,72477.42,72477.41,1,32,4,1,1,0,1,0,0,1,0,880,167,0,1,0,0,0,1,0,45.998,45.609,46.799,46.072,0.48642162780863235,0.010557857870477347,0.263,5,0,0
+v2_part_stock_extremes_14000_512,v2_part_stock_extremes,generator,part_stock_extremes,,"SELECT ps_partkey, min(ps_supplycost), max(ps_supplycost) FROM partsupp WHERE ps_partkey >= 14000 AND ps_partkey < 14512 GROUP BY ps_partkey HAVING sum(ps_availqty) > 20000;",ok,,160.25,0.42,709,68,2,0,1,0,1,0,0,0,0,172,31,0,1,1,0,0,3,0,0.458,0.447,0.487,0.4614,0.01572577502064683,0.03408273736594458,0.032,5,0,0

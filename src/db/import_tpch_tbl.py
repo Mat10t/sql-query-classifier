@@ -1,3 +1,4 @@
+import argparse
 import os
 from pathlib import Path
 
@@ -15,6 +16,7 @@ TABLES = [
     "orders",
     "lineitem",
 ]
+DEFAULT_DATA_DIR = Path("data/raw/tpch")
 
 
 def get_connection():
@@ -38,8 +40,8 @@ def run_sql_file(connection, path: str):
     connection.commit()
 
 
-def import_table(connection, table_name: str):
-    tbl_path = Path("data/raw/tpch") / f"{table_name}.tbl"
+def import_table(connection, table_name: str, data_dir: Path = DEFAULT_DATA_DIR):
+    tbl_path = data_dir / f"{table_name}.tbl"
 
     if not tbl_path.exists():
         raise FileNotFoundError(f"Файл не найден: {tbl_path}")
@@ -75,12 +77,15 @@ def analyze_tables(connection):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Загрузка файлов TPC-H в PostgreSQL")
+    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    args = parser.parse_args()
     with get_connection() as connection:
         print("Creating TPC-H schema...")
         run_sql_file(connection, "src/db/create_tpch_schema.sql")
 
         for table_name in TABLES:
-            import_table(connection, table_name)
+            import_table(connection, table_name, args.data_dir)
 
         analyze_tables(connection)
 
